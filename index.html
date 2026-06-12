@@ -1,0 +1,2342 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>केनोपनिषद् — Part II: The Myth of Recognition</title>
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Sans+Devanagari:wght@300;400;500;600&family=Source+Sans+3:wght@300;400;600&display=swap");
+            :root {
+                --ink: #1a1208;
+                --ink-soft: #3d2e1a;
+                --ink-muted: #6b5840;
+                --gold: #b8860b;
+                --gold-light: #d4a843;
+                --gold-pale: #f5e9c8;
+                --gold-faint: #faf4e4;
+                --copper: #8b4513;
+                --copper-light: #c07941;
+                --bg: #faf6ee;
+                --bg-deep: #f0e8d4;
+                --bg-card: #fffdf7;
+                --rule: #c8a96a;
+                --rule-light: #dfc99a;
+                --red-vedic: #8b1a1a;
+                --blue-deep: #1a3a5c;
+                --green-vedic: #2d5a27;
+                --margin: clamp(1.5rem, 6vw, 5rem);
+                --measure: 72ch;
+            }
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            html {
+                scroll-behavior: smooth;
+                font-size: 17px;
+            }
+            body {
+                background: var(--bg);
+                color: var(--ink);
+                font-family: "EB Garamond", serif;
+                font-size: 1rem;
+                line-height: 1.78;
+                -webkit-font-smoothing: antialiased;
+            }
+            .cover {
+                min-height: 100vh;
+                background: linear-gradient(160deg, #0d1a12 0%, #1a2c1a 40%, #050f08 100%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                padding: 4rem var(--margin);
+                position: relative;
+                overflow: hidden;
+            }
+            .cover::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(ellipse 70% 50% at 50% 40%, rgba(184, 134, 11, 0.1) 0%, transparent 70%);
+                pointer-events: none;
+            }
+            .cover-om {
+                font-family: "Noto Sans Devanagari", serif;
+                font-size: clamp(4rem, 12vw, 9rem);
+                color: var(--gold);
+                line-height: 1;
+                margin-bottom: 1.5rem;
+                text-shadow: 0 0 60px rgba(184, 134, 11, 0.4);
+            }
+            .cover-title-dev {
+                font-family: "Noto Sans Devanagari", serif;
+                font-size: clamp(1.8rem, 5vw, 3.5rem);
+                color: var(--gold-light);
+                font-weight: 300;
+                letter-spacing: 0.05em;
+                margin-bottom: 0.5rem;
+            }
+            .cover-title-roman {
+                font-family: "Cormorant Garamond", serif;
+                font-size: clamp(1.2rem, 3vw, 2.2rem);
+                color: rgba(212, 168, 67, 0.7);
+                font-style: italic;
+                font-weight: 300;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                margin-bottom: 2.5rem;
+            }
+            .cover-rule {
+                width: clamp(120px, 30vw, 260px);
+                height: 1px;
+                background: linear-gradient(90deg, transparent, var(--gold), transparent);
+                margin: 0 auto 2.5rem;
+            }
+            .cover-subtitle {
+                font-family: "Source Sans 3", sans-serif;
+                font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+                color: rgba(212, 168, 67, 0.55);
+                letter-spacing: 0.22em;
+                text-transform: uppercase;
+                line-height: 2;
+                max-width: 55ch;
+                margin: 0 auto 3rem;
+            }
+            .cover-part-badge {
+                display: inline-block;
+                border: 1px solid rgba(184, 134, 11, 0.4);
+                color: var(--gold-light);
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.78rem;
+                letter-spacing: 0.3em;
+                text-transform: uppercase;
+                padding: 0.55rem 1.6rem;
+                margin-bottom: 2rem;
+            }
+            .cover-meta {
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.72rem;
+                color: rgba(184, 134, 11, 0.35);
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                line-height: 2.4;
+                margin-top: 2rem;
+            }
+            .toc-section {
+                background: var(--bg-deep);
+                border-top: 3px solid var(--gold);
+                padding: 4rem var(--margin);
+            }
+            .toc-title {
+                font-family: "Cormorant Garamond", serif;
+                font-size: 0.72rem;
+                letter-spacing: 0.3em;
+                text-transform: uppercase;
+                color: var(--ink-muted);
+                margin-bottom: 2rem;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            .toc-title::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: var(--rule-light);
+            }
+            .toc-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 0;
+            }
+            .toc-item {
+                padding: 0.9rem 0;
+                border-bottom: 1px solid var(--rule-light);
+                display: flex;
+                gap: 1rem;
+                align-items: baseline;
+                text-decoration: none;
+                color: var(--ink-soft);
+                transition: color 0.2s;
+            }
+            .toc-item:hover {
+                color: var(--gold);
+            }
+            .toc-num {
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.7rem;
+                color: var(--gold);
+                letter-spacing: 0.1em;
+                min-width: 2.5rem;
+                font-weight: 600;
+            }
+            .toc-label {
+                font-family: "EB Garamond", serif;
+                font-size: 0.92rem;
+                line-height: 1.4;
+            }
+            .content {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: 5rem var(--margin);
+            }
+            .section-eyebrow {
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.68rem;
+                letter-spacing: 0.35em;
+                text-transform: uppercase;
+                color: var(--gold);
+                margin-bottom: 0.6rem;
+                display: block;
+            }
+            h1.section-title {
+                font-family: "Cormorant Garamond", serif;
+                font-size: clamp(1.9rem, 4vw, 3rem);
+                font-weight: 400;
+                line-height: 1.15;
+                color: var(--ink);
+                margin-bottom: 0.4rem;
+            }
+            h1.section-title .dev {
+                font-family: "Noto Sans Devanagari", serif;
+                display: block;
+                font-size: 0.72em;
+                color: var(--ink-muted);
+                font-weight: 300;
+                letter-spacing: 0.05em;
+                margin-bottom: 0.2rem;
+            }
+            .section-rule {
+                display: flex;
+                align-items: center;
+                gap: 0.8rem;
+                margin: 1.5rem 0 2.5rem;
+            }
+            .section-rule span {
+                width: 2.5rem;
+                height: 2px;
+                background: var(--gold);
+                display: block;
+            }
+            .section-rule::after {
+                content: "॰";
+                color: var(--gold-light);
+                font-size: 1.2rem;
+                line-height: 1;
+            }
+            .mantra-block {
+                background: var(--bg-deep);
+                border-left: 3px solid var(--gold);
+                border-radius: 0 4px 4px 0;
+                padding: 2rem 2.2rem 2rem 2rem;
+                margin: 2.5rem 0;
+            }
+            .mantra-number {
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.65rem;
+                letter-spacing: 0.3em;
+                text-transform: uppercase;
+                color: var(--gold);
+                display: block;
+                margin-bottom: 0.8rem;
+            }
+            .mantra-text-dev {
+                font-family: "Noto Sans Devanagari", serif;
+                font-size: clamp(1.05rem, 2vw, 1.3rem);
+                line-height: 2;
+                color: var(--ink);
+                margin-bottom: 1rem;
+                font-weight: 400;
+            }
+            .mantra-transliteration {
+                font-family: "EB Garamond", serif;
+                font-style: italic;
+                font-size: 1rem;
+                color: var(--ink-muted);
+                margin-bottom: 1rem;
+                line-height: 1.9;
+            }
+            .mantra-translation {
+                font-family: "Cormorant Garamond", serif;
+                font-size: 1.05rem;
+                font-style: italic;
+                color: var(--copper);
+                border-top: 1px solid var(--rule-light);
+                padding-top: 0.9rem;
+                margin-top: 0.9rem;
+                line-height: 1.7;
+            }
+            .word-analysis {
+                margin: 2rem 0;
+            }
+            .word-head {
+                display: flex;
+                align-items: baseline;
+                gap: 1rem;
+                margin-bottom: 0.6rem;
+                border-bottom: 1px solid var(--rule-light);
+                padding-bottom: 0.5rem;
+                flex-wrap: wrap;
+            }
+            .word-dev {
+                font-family: "Noto Sans Devanagari", serif;
+                font-size: 1.6rem;
+                color: var(--ink);
+                font-weight: 400;
+                line-height: 1;
+            }
+            .word-roman {
+                font-family: "Cormorant Garamond", serif;
+                font-style: italic;
+                font-size: 1.1rem;
+                color: var(--ink-muted);
+            }
+            .word-tag {
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.62rem;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                background: var(--gold-pale);
+                color: var(--copper);
+                padding: 0.2rem 0.6rem;
+                border-radius: 2px;
+                margin-left: auto;
+            }
+            .word-body p {
+                margin-bottom: 0.8rem;
+                font-size: 0.95rem;
+                line-height: 1.75;
+                color: var(--ink-soft);
+            }
+            .word-body .label {
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.65rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--gold);
+                display: block;
+                margin-bottom: 0.2rem;
+            }
+            h2.analysis-head {
+                font-family: "Cormorant Garamond", serif;
+                font-size: 1.45rem;
+                font-weight: 400;
+                color: var(--ink);
+                margin: 2.2rem 0 0.8rem;
+                padding-bottom: 0.4rem;
+                border-bottom: 1px solid var(--rule);
+                display: flex;
+                align-items: baseline;
+                gap: 0.8rem;
+            }
+            h2.analysis-head .dev-inline {
+                font-family: "Noto Sans Devanagari", serif;
+                font-size: 1.1rem;
+                color: var(--ink-muted);
+                font-weight: 300;
+            }
+            h3.sub-head {
+                font-family: "Cormorant Garamond", serif;
+                font-size: 1.15rem;
+                font-weight: 600;
+                color: var(--copper);
+                margin: 1.6rem 0 0.5rem;
+            }
+            .pull-quote {
+                border-left: 2px solid var(--gold-light);
+                margin: 2.5rem 0 2.5rem 1rem;
+                padding: 0.5rem 0 0.5rem 1.5rem;
+            }
+            .pull-quote p {
+                font-family: "Cormorant Garamond", serif;
+                font-size: 1.1rem;
+                font-style: italic;
+                color: var(--ink-soft);
+                line-height: 1.7;
+                margin-bottom: 0.5rem;
+            }
+            .pull-quote cite {
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.68rem;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                color: var(--gold);
+                font-style: normal;
+            }
+            .analysis-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 0.875rem;
+                margin: 2rem 0;
+                line-height: 1.55;
+            }
+            .analysis-table thead {
+                background: var(--ink);
+                color: var(--gold-pale);
+            }
+            .analysis-table thead th {
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.62rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                padding: 0.75rem 1rem;
+                text-align: left;
+                font-weight: 600;
+            }
+            .analysis-table tbody tr:nth-child(even) {
+                background: var(--bg-deep);
+            }
+            .analysis-table tbody tr:nth-child(odd) {
+                background: var(--bg-card);
+            }
+            .analysis-table td {
+                padding: 0.8rem 1rem;
+                border-bottom: 1px solid var(--rule-light);
+                vertical-align: top;
+                font-family: "EB Garamond", serif;
+                font-size: 0.9rem;
+                color: var(--ink-soft);
+            }
+            .analysis-table td .dev {
+                font-family: "Noto Sans Devanagari", serif;
+                font-size: 1rem;
+                color: var(--ink);
+                display: block;
+            }
+            .analysis-table td strong {
+                color: var(--ink);
+                font-weight: 600;
+            }
+            .neuro-callout {
+                background: linear-gradient(135deg, var(--blue-deep) 0%, #0d2438 100%);
+                color: #d0e8f8;
+                border-radius: 4px;
+                padding: 1.8rem 2rem;
+                margin: 2.5rem 0;
+                position: relative;
+                overflow: hidden;
+            }
+            .neuro-callout::before {
+                content: "NEUROLOGICAL PARALLEL";
+                position: absolute;
+                top: 0.7rem;
+                right: 1rem;
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.55rem;
+                letter-spacing: 0.25em;
+                color: rgba(208, 232, 248, 0.4);
+                text-transform: uppercase;
+            }
+            .neuro-callout p {
+                font-family: "EB Garamond", serif;
+                font-size: 0.95rem;
+                line-height: 1.75;
+                color: #d0e8f8;
+                margin-bottom: 0.7rem;
+            }
+            .neuro-callout p:last-child {
+                margin-bottom: 0;
+            }
+            .etymology-box {
+                background: var(--gold-faint);
+                border: 1px solid var(--rule);
+                border-radius: 4px;
+                padding: 1.5rem 1.8rem;
+                margin: 1.5rem 0;
+            }
+            .etymology-box .etym-title {
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.62rem;
+                letter-spacing: 0.25em;
+                text-transform: uppercase;
+                color: var(--copper);
+                margin-bottom: 0.8rem;
+                display: block;
+            }
+            .etymology-box p {
+                font-size: 0.9rem;
+                color: var(--ink-soft);
+                line-height: 1.7;
+                margin-bottom: 0.5rem;
+            }
+            .etymology-box p:last-child {
+                margin-bottom: 0;
+            }
+            .tag-strip {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.4rem;
+                margin: 1.5rem 0 0.5rem;
+                padding-top: 1rem;
+                border-top: 1px solid var(--rule-light);
+            }
+            .tag {
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.6rem;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                background: var(--bg-deep);
+                border: 1px solid var(--rule);
+                color: var(--ink-muted);
+                padding: 0.25rem 0.65rem;
+                border-radius: 2px;
+            }
+            .ornament {
+                text-align: center;
+                color: var(--gold-light);
+                font-size: 1.3rem;
+                margin: 3rem 0;
+                letter-spacing: 0.8rem;
+                display: block;
+            }
+            .section-break {
+                border: none;
+                border-top: 1px solid var(--rule-light);
+                margin: 3.5rem 0;
+                position: relative;
+            }
+            .section-break::after {
+                content: "॰";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: var(--bg);
+                padding: 0 0.8rem;
+                color: var(--gold-light);
+                font-size: 1rem;
+            }
+            .body-text {
+                max-width: var(--measure);
+                margin: 0 auto;
+            }
+            .body-text p {
+                margin-bottom: 1.2rem;
+                font-size: 1rem;
+                line-height: 1.8;
+                color: var(--ink-soft);
+            }
+            .narrative-block {
+                background: var(--bg-card);
+                border: 1px solid var(--rule);
+                border-top: 3px solid var(--red-vedic);
+                padding: 2rem 2.2rem;
+                margin: 2.5rem 0;
+                border-radius: 0 0 4px 4px;
+            }
+            .narrative-block .narr-label {
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.62rem;
+                letter-spacing: 0.25em;
+                text-transform: uppercase;
+                color: var(--red-vedic);
+                display: block;
+                margin-bottom: 0.8rem;
+            }
+            .narrative-block .narr-text {
+                font-family: "Noto Sans Devanagari", serif;
+                font-size: 1.05rem;
+                line-height: 2;
+                color: var(--ink);
+                margin-bottom: 1rem;
+            }
+            .narrative-block .narr-trans {
+                font-family: "EB Garamond", serif;
+                font-size: 0.95rem;
+                color: var(--ink-soft);
+                line-height: 1.8;
+            }
+            .character-card {
+                background: var(--bg-deep);
+                border-left: 3px solid var(--copper);
+                padding: 1.3rem 1.5rem;
+                margin: 1.5rem 0;
+                border-radius: 0 4px 4px 0;
+            }
+            .character-card .char-name-dev {
+                font-family: "Noto Sans Devanagari", serif;
+                font-size: 1.6rem;
+                color: var(--ink);
+                display: block;
+                line-height: 1;
+                margin-bottom: 0.3rem;
+            }
+            .character-card .char-name-roman {
+                font-family: "Cormorant Garamond", serif;
+                font-style: italic;
+                font-size: 1rem;
+                color: var(--copper);
+                display: block;
+                margin-bottom: 0.8rem;
+                letter-spacing: 0.03em;
+            }
+            .character-card p {
+                font-size: 0.9rem;
+                color: var(--ink-soft);
+                line-height: 1.7;
+                margin: 0;
+            }
+            .story-arc {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1px;
+                background: var(--rule-light);
+                margin: 2rem 0;
+                border: 1px solid var(--rule-light);
+            }
+            .story-arc-cell {
+                background: var(--bg-card);
+                padding: 1.2rem;
+            }
+            .story-arc-cell .step {
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.6rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--gold);
+                display: block;
+                margin-bottom: 0.4rem;
+            }
+            .story-arc-cell .step-head {
+                font-family: "Cormorant Garamond", serif;
+                font-size: 1rem;
+                font-weight: 600;
+                color: var(--ink);
+                margin-bottom: 0.4rem;
+            }
+            .story-arc-cell p {
+                font-size: 0.82rem;
+                color: var(--ink-muted);
+                line-height: 1.6;
+                margin: 0;
+            }
+            .sandhi-pair {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                padding: 1rem 0;
+                border-bottom: 1px solid var(--rule-light);
+                flex-wrap: wrap;
+            }
+            .sandhi-before,
+            .sandhi-after {
+                font-family: "Noto Sans Devanagari", serif;
+                font-size: 1.1rem;
+                padding: 0.3rem 0.7rem;
+                border-radius: 2px;
+            }
+            .sandhi-before {
+                background: var(--bg-deep);
+                color: var(--ink-muted);
+            }
+            .sandhi-after {
+                background: var(--ink);
+                color: var(--gold-pale);
+            }
+            .sandhi-arrow {
+                color: var(--gold);
+                font-size: 0.9rem;
+                flex-shrink: 0;
+            }
+            .sandhi-rule {
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.65rem;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                color: var(--copper);
+                background: var(--gold-pale);
+                padding: 0.2rem 0.5rem;
+                border-radius: 2px;
+            }
+            .sandhi-note {
+                font-size: 0.85rem;
+                color: var(--ink-muted);
+                line-height: 1.6;
+                flex: 1 1 100%;
+                padding-left: 0.5rem;
+                border-left: 2px solid var(--rule-light);
+                margin-top: 0.4rem;
+            }
+            .uma-frame {
+                background: linear-gradient(135deg, #1a0d26 0%, #2c1a3e 100%);
+                color: #e8d5f5;
+                border-radius: 4px;
+                padding: 2rem 2.2rem;
+                margin: 2.5rem 0;
+                position: relative;
+            }
+            .uma-frame::before {
+                content: "UMĀ HAIMAVATĪ · THE GODDESS TEACHING";
+                position: absolute;
+                top: 0.7rem;
+                right: 1rem;
+                font-family: "Source Sans 3", sans-serif;
+                font-size: 0.52rem;
+                letter-spacing: 0.22em;
+                color: rgba(232, 213, 245, 0.35);
+                text-transform: uppercase;
+            }
+            .uma-frame p {
+                font-family: "EB Garamond", serif;
+                font-size: 0.95rem;
+                line-height: 1.75;
+                color: #e8d5f5;
+                margin-bottom: 0.7rem;
+            }
+            .uma-frame p:last-child {
+                margin-bottom: 0;
+            }
+            @media (max-width: 640px) {
+                .story-arc {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- COVER -->
+        <div class="cover" id="top">
+            <div class="cover-om">ॐ</div>
+            <div class="cover-part-badge">Part Two of Three</div>
+            <div class="cover-title-dev">केनोपनिषद्</div>
+            <div class="cover-title-roman">Kenopaniṣad</div>
+            <div class="cover-rule"></div>
+            <div class="cover-subtitle">
+                The Myth of Recognition: Khaṇḍas III &amp; IV<br />
+                Brahman's Victory, the Gods' Pride, the Yakṣa Encounter,<br />
+                and Umā Haimavatī's Revelation
+            </div>
+            <div class="cover-subtitle" style="font-size: 0.7rem; margin-top: -1.5rem; margin-bottom: 2rem">
+                PROSE NARRATIVE · ĀKHYĀYIKĀ FORM · FIVE DIVINE CHARACTERS · COMPLETE MYTHOLOGICAL ANALYSIS
+            </div>
+            <div class="cover-meta">
+                Part II: Sections XIII–XXII · Khaṇḍas III–IV · Narrative Theology · Umā Haimavatī<br />
+                Complete Sandhi &amp; Samāsa · Chandas · Pañcakośa · Vāk Science · Neurological Architecture
+            </div>
+        </div>
+        <!-- TOC -->
+        <section class="toc-section" id="toc">
+            <div class="toc-title">Part Two — Complete Index</div>
+            <div class="toc-grid">
+                <a href="#k3intro" class="toc-item"
+                    ><span class="toc-num">XIII</span
+                    ><span class="toc-label">Khaṇḍa III Introduction — The Narrative Turn</span></a
+                >
+                <a href="#k3brahma" class="toc-item"
+                    ><span class="toc-num">XIV</span
+                    ><span class="toc-label">Brahman's Victory &amp; Divine Pride — §1–2</span></a
+                >
+                <a href="#k3agni" class="toc-item"
+                    ><span class="toc-num">XV</span><span class="toc-label">Agni and the Blade of Grass — §3–6</span></a
+                >
+                <a href="#k3vayu" class="toc-item"
+                    ><span class="toc-num">XVI</span><span class="toc-label">Vāyu and the Power Test — §7–10</span></a
+                >
+                <a href="#k3indra" class="toc-item"
+                    ><span class="toc-num">XVII</span><span class="toc-label">Indra's Approach — §11–12</span></a
+                >
+                <a href="#k4uma" class="toc-item"
+                    ><span class="toc-num">XVIII</span
+                    ><span class="toc-label">Umā Haimavatī — The Goddess Teacher §1–3</span></a
+                >
+                <a href="#k4adesa" class="toc-item"
+                    ><span class="toc-num">XIX</span
+                    ><span class="toc-label">The Teaching Signs — Vidyut, Mind, Ādīta §4–6</span></a
+                >
+                <a href="#k4conclusion" class="toc-item"
+                    ><span class="toc-num">XX</span
+                    ><span class="toc-label">Khaṇḍa IV §7–9 — Ethics, Satya, and the Svarga</span></a
+                >
+                <a href="#sandhi2" class="toc-item"
+                    ><span class="toc-num">XXI</span
+                    ><span class="toc-label">Complete Sandhi Analysis — Khaṇḍas III–IV</span></a
+                >
+                <a href="#compounds2" class="toc-item"
+                    ><span class="toc-num">XXII</span
+                    ><span class="toc-label">Samāsa Analysis — Part Two Compounds</span></a
+                >
+                <a href="#characters" class="toc-item"
+                    ><span class="toc-num">XXIII</span
+                    ><span class="toc-label">Character Analysis — Five Divine Figures</span></a
+                >
+                <a href="#vak" class="toc-item"
+                    ><span class="toc-num">XXIV</span
+                    ><span class="toc-label">Vāk Science — The Four Levels of Sound</span></a
+                >
+                <a href="#koshas" class="toc-item"
+                    ><span class="toc-num">XXV</span
+                    ><span class="toc-label">Pañcakośa Architecture in the Kena</span></a
+                >
+                <a href="#chandas2" class="toc-item"
+                    ><span class="toc-num">XXVI</span
+                    ><span class="toc-label">Chandas — Prose Rhythm as Prāṇāyāma</span></a
+                >
+                <a href="#neurology2" class="toc-item"
+                    ><span class="toc-num">XXVII</span
+                    ><span class="toc-label">Neurological Architecture — The Recognition Circuit</span></a
+                >
+            </div>
+        </section>
+        <!-- ══════ SECTION XIII — KHANDA III INTRO ══════ -->
+        <article class="content" id="k3intro">
+            <span class="section-eyebrow">Section XIII</span>
+            <h1 class="section-title">
+                <span class="dev">तृतीयः खण्डः — आख्यायिका-रूप</span> Khaṇḍa III — The Narrative Turn: Philosophy as
+                Story
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <div class="body-text">
+                <p>
+                    At the end of Khaṇḍa II, the Upaniṣad has achieved a philosophically complete statement: Brahman is
+                    that which is the ear of the ear; it transcends both the known and the unknown; it is recognized
+                    through the knowing-ground of every cognition; the one who claims to know it definitively, does not
+                    know it; the one in whom it is un-objectified, finds it present as the ground of all presence. This
+                    is a complete philosophical teaching, addressed to the <em>jñāna-niṣṭha</em> — the one established
+                    in philosophical discrimination.
+                </p>
+                <p>
+                    Khaṇḍa III abandons verse and philosophical argument entirely and shifts into <em>ākhyāyikā</em> —
+                    narrative prose — telling the story of Brahman's victory over the Asuras and the gods' subsequent
+                    encounter with an unidentifiable luminous being (yakṣa). This shift is not a weakening of the
+                    teaching but its extension to a different level of seeker. Where Khaṇḍas I–II address the
+                    philosopher's intellect, Khaṇḍas III–IV address the mythological imagination — the part of human
+                    consciousness that learns through story, character, and dramatic encounter rather than argument.
+                </p>
+                <p>
+                    The narrative of Khaṇḍas III–IV also addresses a specific philosophical problem that the verse
+                    sections leave unresolved: <em>how does the recognition happen?</em> The verse sections demonstrate
+                    that Brahman cannot be known by any faculty and that even claiming to know it is itself a
+                    misunderstanding. But this leaves the student asking: then what actually happens in the moment of
+                    recognition? The narrative answers through the story of Indra's encounter with Umā — showing that
+                    recognition arrives not through any act of intellectual effort but through a specific quality of
+                    approach: humility, directness, willingness to receive.
+                </p>
+            </div>
+            <div class="story-arc">
+                <div class="story-arc-cell">
+                    <span class="step">Stage 1</span>
+                    <div class="step-head">Brahman's Victory</div>
+                    <p>Brahman wins victory for the gods against the Asuras. The gods do not know who won for them.</p>
+                </div>
+                <div class="story-arc-cell">
+                    <span class="step">Stage 2</span>
+                    <div class="step-head">Pride Arises</div>
+                    <p>
+                        The gods claim the victory as their own. Brahman recognizes their error and manifests as an
+                        unknown being (yakṣa).
+                    </p>
+                </div>
+                <div class="story-arc-cell">
+                    <span class="step">Stage 3</span>
+                    <div class="step-head">Agni Tests</div>
+                    <p>
+                        Agni (Fire), claiming to burn all, cannot burn a blade of grass Brahman places before it. Agni
+                        returns humbled.
+                    </p>
+                </div>
+                <div class="story-arc-cell">
+                    <span class="step">Stage 4</span>
+                    <div class="step-head">Vāyu Tests</div>
+                    <p>
+                        Vāyu (Wind), claiming to carry all, cannot lift the same blade of grass. Vāyu returns humbled.
+                    </p>
+                </div>
+                <div class="story-arc-cell">
+                    <span class="step">Stage 5</span>
+                    <div class="step-head">Indra Approaches</div>
+                    <p>
+                        Indra, the most powerful god, approaches the yakṣa directly — but Brahman disappears before he
+                        arrives.
+                    </p>
+                </div>
+                <div class="story-arc-cell">
+                    <span class="step">Stage 6</span>
+                    <div class="step-head">Umā Reveals</div>
+                    <p>
+                        In the same space where the yakṣa disappeared, the goddess Umā Haimavatī appears and tells
+                        Indra: "It was Brahman."
+                    </p>
+                </div>
+                <div class="story-arc-cell">
+                    <span class="step">Stage 7</span>
+                    <div class="step-head">Recognition</div>
+                    <p>
+                        Indra understands. His nearness to Brahman (touching it first) makes him excell all other gods.
+                        Khaṇḍa IV gives the teaching's practical foundations.
+                    </p>
+                </div>
+            </div>
+        </article>
+        <hr class="section-break" />
+        <!-- ══════ SECTION XIV — BRAHMA VICTORY ══════ -->
+        <article class="content" id="k3brahma">
+            <span class="section-eyebrow">Section XIV · Khaṇḍa III §1–2</span>
+            <h1 class="section-title">
+                <span class="dev">ब्रह्म देवेभ्यो विजिग्ये — ब्रह्मण की विजय</span> Brahman's Victory &amp; the Gods'
+                Pride
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <div class="narrative-block">
+                <span class="narr-label">Khaṇḍa III · §1–2 — Prose Narrative</span>
+                <div class="narr-text">
+                    ब्रह्म ह देवेभ्यो विजिग्ये तस्य ह ब्रह्मणो विजये देवा अमहीयन्त ॥ १॥<br />
+                    त ऐक्षन्त अस्माकमेवायं विजयः अस्माकमेवायं महिमेति । तद्ध एषां विजज्ञौ तेभ्यो ह प्रादुर्बभूव तन्न
+                    व्यजानत किमिदं यक्षमिति ॥ २॥
+                </div>
+                <div class="narr-trans">
+                    "Brahman won victory for the gods. In the victory of that Brahman, the gods became elated. They
+                    thought: 'This victory is ours alone; this glory is ours alone.' Brahman recognized their thought.
+                    It appeared before them. They did not understand: 'What is this Yakṣa?'"
+                </div>
+            </div>
+            <div class="body-text">
+                <h3 class="sub-head">The Structural Irony of §1</h3>
+                <p>
+                    The opening sentence — <em>brahma ha devebhyo vijigye</em> — contains the entire teaching of the
+                    narrative in compressed form. Brahman won (<em>vijigye</em>) for the gods (<em>devebhyaḥ</em>): the
+                    gods are the beneficiaries of a victory they did not win, carried by a power they did not know. The
+                    irony is precise: the very faculty-powers (Agni = transformative power, Vāyu = life-force, Indra =
+                    royal intelligence) that would later be tested to demonstrate their limits are also the very
+                    instruments of the gods' victory — but that victory was won by the consciousness-ground, not by the
+                    faculties themselves. The gods win by Brahman's power and immediately claim the power as their own.
+                    This is the fundamental error of ego: identifying the instrument as the source.
+                </p>
+                <p>
+                    The verb <em>amahīyanta</em> (from <em>mah</em>: to be great, to be exalted — imperfect middle 3rd
+                    plural) is the key: the gods <em>were-magnified</em>, <em>became-elated</em>. The middle voice
+                    (ātmanepada) indicates that the action of becoming-great happened to them, reflexively — they didn't
+                    achieve greatness but swelled with it, as a container swells when filled. This is pride: the
+                    container claiming credit for the contents.
+                </p>
+            </div>
+            <div class="word-analysis">
+                <div class="word-head">
+                    <span class="word-dev">विजिग्ये</span> <span class="word-roman">Vijigye</span>
+                    <span class="word-tag">Perfect Middle — √ji (to conquer)</span>
+                </div>
+                <div class="word-body">
+                    <span class="label">Form</span>
+                    <p>
+                        <em>Vi + √ji</em> (to conquer, to win) + <em>e</em> (perfect middle 3rd singular): "It has won /
+                        It conquered." The perfect tense (liṭ) in Sanskrit carries completed action with present
+                        relevance — not merely "it won in the past" but "the victory stands and its effects are
+                        present." Brahman's victory is a perfect, complete, currently-relevant fact: this is what the
+                        gods are celebrating.
+                    </p>
+                    <span class="label">vi- prefix</span>
+                    <p>
+                        The prefix <em>vi-</em> (apart, asunder, spreading, thoroughly) intensifies √ji:
+                        <em>vijaya</em> = thorough-conquest, complete-victory. This is not a marginal victory but a
+                        total one — Brahman does not partially conquer; it conquers completely, thoroughly, in every
+                        dimension. The gods' error is to claim a total victory as their own partial achievement.
+                    </p>
+                </div>
+            </div>
+            <div class="word-analysis">
+                <div class="word-head">
+                    <span class="word-dev">यक्षम्</span> <span class="word-roman">Yakṣam</span>
+                    <span class="word-tag">The Unidentified Luminous Being</span>
+                </div>
+                <div class="word-body">
+                    <span class="label">Etymology</span>
+                    <p>
+                        <strong>Yakṣa</strong>: from √yakṣ or √yaj (to worship, to sacrifice, to honor) — "that which is
+                        to be honored/worshipped" or "that which is worthy of reverence." In Vedic literature, yakṣas
+                        are luminous, mysterious, powerful beings — neither fully divine nor fully human, often
+                        appearing at boundary zones (rivers, mountains, sacred trees). The word carries an ambiguity
+                        between "wonderful being" and "unidentified power." Brahman manifests as a yakṣa precisely
+                        because the yakṣa is the Vedic category for "that which exceeds categorization but demands
+                        recognition."
+                    </p>
+                    <span class="label">Kim idaṃ yakṣam — the question</span>
+                    <p>
+                        <em>Kim idaṃ yakṣam</em>: "What is this yakṣa?" The pronoun <em>idam</em> (this) is precisely
+                        the wrong word to use — it objectifies the being the gods are facing. They apply the proximate
+                        demonstrative (this = a categorizable object nearby) to what is actually the ground of all
+                        categorization. Their question already encodes their error: they are trying to know Brahman as
+                        an object in their visual field. Śaṅkara: "Their question 'what is this yakṣa?' shows they have
+                        not yet transcended the knower-known duality. They face Brahman and see a thing."
+                    </p>
+                </div>
+            </div>
+            <div class="pull-quote">
+                <p>
+                    "The gods did not merely make a moral error in claiming the victory. They made an epistemological
+                    error: they confused the instrument (their own faculty-power) with the source (the
+                    ground-consciousness). Pride, in the Kena's analysis, is not a character flaw — it is a category
+                    error about causation. The cure is not humility as a virtue but recognition as a fact."
+                </p>
+                <cite>— Synthesized from Śaṅkara's Kena Bhāṣya III.1–2</cite>
+            </div>
+            <div class="tag-strip">
+                <span class="tag">vijigye — perfect of conquest</span>
+                <span class="tag">amahīyanta — middle voice pride</span>
+                <span class="tag">yakṣa — unidentifiable luminous power</span>
+                <span class="tag">kim idaṃ — objectification error</span>
+                <span class="tag">instrument vs source confusion</span>
+                <span class="tag">ākhyāyikā narrative form</span>
+            </div>
+        </article>
+        <hr class="section-break" />
+        <!-- ══════ SECTION XV — AGNI ══════ -->
+        <article class="content" id="k3agni">
+            <span class="section-eyebrow">Section XV · Khaṇḍa III §3–6</span>
+            <h1 class="section-title">
+                <span class="dev">अग्नि और तृण — शक्ति की सीमा</span> Agni and the Blade of Grass — The Limit of Power
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <div class="narrative-block">
+                <span class="narr-label">Khaṇḍa III · §3–6 — Agni Episode</span>
+                <div class="narr-text">
+                    तेऽग्निमब्रुवञ्जातवेद एतद्विजानीहि किमिदं यक्षमिति तथेति ॥ ३॥<br />
+                    तदभ्यद्रवत् तमभ्यवदत् कोऽसीत्यग्निर्वा अहमस्मीत्यब्रवीत् जातवेदा वा अहमस्मीति ॥ ४॥<br />
+                    तस्मिंस्त्वयि किं वीर्यमित्यपीदं सर्वं दहेयं यदिदं पृथिव्यामिति ॥ ५॥<br />
+                    तस्मै तृणं निदधावेतद्दहेति । तदुपप्रेयाय सर्वजवेन तन्न शशाक दग्धुं स तत एव निववृते नैतदशकं विज्ञातुं
+                    यदेतद्यक्षमिति ॥ ६॥
+                </div>
+                <div class="narr-trans">
+                    "They said to Agni: 'O Jātaveda, find out — what is this yakṣa?' 'So be it,' he said. He rushed at
+                    it. It said to him: 'Who are you?' 'I am Agni, I am Jātaveda,' he said. 'What power is in you?' 'I
+                    can burn all this that exists on the earth.' It placed a blade of grass before him: 'Burn this.' He
+                    rushed at it with full speed. He could not burn it. From that very place he returned: 'I could not
+                    understand what this yakṣa is.'"
+                </div>
+            </div>
+            <div class="body-text">
+                <h3 class="sub-head">The Test of Agni — Three Levels of Reading</h3>
+                <p>
+                    The Agni episode operates simultaneously at three levels: cosmological, psychological, and
+                    physiological. Cosmologically: Agni (fire, the transformative power) encounters Brahman and
+                    discovers it cannot transform the most humble of objects — a blade of grass — when Brahman withholds
+                    the power that enables all transformation. Psychologically: the intellectual faculty (Agni = the
+                    light of discrimination, the jñāna-agni) encounters its own ground and discovers it cannot "burn"
+                    (resolve, understand) even the simplest question ("what is this?") when the question's answer is the
+                    knowing-ground itself. Physiologically: the prāṇic fire (digestive fire, agni in the body) that
+                    animates all metabolic transformation encounters a state of complete stillness that it cannot
+                    metabolize.
+                </p>
+                <h3 class="sub-head">Jātaveda — Agni's Most Significant Name</h3>
+                <p>
+                    The gods address Agni as <em>Jātaveda</em> — one of Agni's most ancient and important names.
+                    <em>Jāta</em> (born) + <em>veda</em> (knowing, wisdom) = "the one who knows all that is born" or
+                    "the knower of all births." Agni as Jātaveda is the cosmic knower — the witness-fire that is present
+                    at every birth (biological, cosmic, ceremonial) and knows the identity of every being. In the Vedic
+                    fire ceremony, Agni-Jātaveda carries the offering to the gods because he knows where each divine
+                    being resides. The irony: the cosmic knower of all born things cannot identify the unborn, the
+                    birthless (aja) Brahman. His knowledge is total within the domain of born-things; it fails at the
+                    boundary of what transcends birth.
+                </p>
+            </div>
+            <div class="word-analysis">
+                <div class="word-head">
+                    <span class="word-dev">तृणम्</span> <span class="word-roman">Tṛṇam</span>
+                    <span class="word-tag">The Blade of Grass — The Teaching Object</span>
+                </div>
+                <div class="word-body">
+                    <span class="label">Etymology</span>
+                    <p>
+                        <strong>tṛṇa</strong> (blade of grass, from √tṝ: to cross, to overcome — or from a Dravidian
+                        loan): the most humble, most ordinary, most flammable object in the natural world. Grass burns
+                        with the lightest touch of fire. Brahman chooses the easiest possible test — not a stone or a
+                        mountain but a single blade of grass — to make the demonstration absolute. If Agni cannot burn
+                        this, it cannot claim to burn anything by its own power. The teaching: power does not reside in
+                        the instrument but in the ground-power that enables the instrument. Agni's burning-power is
+                        Brahman's power flowing through Agni — withheld, the fire cannot burn even grass.
+                    </p>
+                    <span class="label">Pedagogical function</span>
+                    <p>
+                        The blade of grass is also a perfect teaching object because of its ordinariness. Brahman does
+                        not demand Agni burn a great forest (which might excuse failure by scale). It places the
+                        simplest, most burnable thing before the most powerful burning-agency and says: "burn this." The
+                        inability to burn a blade of grass is not a marginal failure — it is a total, humiliating
+                        revelation. The test is designed to eliminate all excuses.
+                    </p>
+                </div>
+            </div>
+            <div class="word-analysis">
+                <div class="word-head">
+                    <span class="word-dev">सर्वजवेन</span> <span class="word-roman">Sarvajvena</span>
+                    <span class="word-tag">With Full Speed — Instrumental of Totality</span>
+                </div>
+                <div class="word-body">
+                    <span class="label">Analysis</span>
+                    <p>
+                        <em>Sarva</em> (all, entire) + <em>java</em> (speed, from √ju: to hasten — the same root as
+                        <em>javīyas</em> in the Īśāvāsya's "faster than mind") + instrumental suffix <em>-ena</em>:
+                        "with entire-speed, with all the speed at its disposal." This phrase ensures that the failure is
+                        total and cannot be attributed to insufficient effort. Agni approached the blade of grass with
+                        <em>everything</em> it had — and still could not burn it. The test is not of willingness or
+                        effort but of inherent power. What Agni lacks is not motivation but the ground-power that flows
+                        through it from Brahman.
+                    </p>
+                </div>
+            </div>
+            <div class="neuro-callout">
+                <p>
+                    <strong>Agni as the Analytical Intellect:</strong> In the psycho-spiritual map of the Kena, Agni
+                    represents the discriminative intellect (viveka) — the faculty that "burns" away distinctions,
+                    separates the real from the unreal, the permanent from the impermanent. Agni-Jātaveda as "knower of
+                    all born things" maps precisely onto the capacity of the analytical mind to know, categorize, and
+                    process all phenomenal content. The test reveals: this faculty, no matter how comprehensive its
+                    knowledge of phenomenal content, cannot turn its analytical light on its own ground. The analytical
+                    fire cannot burn the basis of all burning. Neurologically: the left-hemisphere analytical networks
+                    (language, logic, categorical discrimination) cannot access the right-hemisphere integrative
+                    background that constitutes the knowing-ground. Analysis is blind to its own substrate.
+                </p>
+            </div>
+            <div class="tag-strip">
+                <span class="tag">jātaveda — knower of all born things</span>
+                <span class="tag">tṛṇam — blade of grass as teaching object</span>
+                <span class="tag">sarvajvena — with full speed</span>
+                <span class="tag">agni as discriminative intellect</span>
+                <span class="tag">analytical blind to its own substrate</span>
+                <span class="tag">power flows from ground, not instrument</span>
+            </div>
+        </article>
+        <hr class="section-break" />
+        <!-- ══════ SECTION XVI — VAYU ══════ -->
+        <article class="content" id="k3vayu">
+            <span class="section-eyebrow">Section XVI · Khaṇḍa III §7–10</span>
+            <h1 class="section-title">
+                <span class="dev">वायु और तृण — जीवन का आधार</span> Vāyu and the Blade of Grass — The Life-Force and Its
+                Limit
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <div class="narrative-block">
+                <span class="narr-label">Khaṇḍa III · §7–10 — Vāyu Episode</span>
+                <div class="narr-text">
+                    अथ वायुमब्रुवन् वायवेतद्विजानीहि किमेतद्यक्षमिति तथेति ॥ ७॥<br />
+                    तदभ्यद्रवत् तमभ्यवदत् कोऽसीति वायुर्वा अहमस्मीत्यब्रवीन् मातरिश्वा वा अहमस्मीति ॥ ८॥<br />
+                    तस्मिंस्त्वयि किं वीर्यमित्यपीदं सर्वमादद्यां यदिदं पृथिव्यामिति ॥ ९॥<br />
+                    तस्मै तृणं निदधावेतदादत्स्वेति । तदुपप्रेयाय सर्वजवेन तन्न शशाकादातुं स तत एव निववृते नैतदशकं
+                    विज्ञातुं यदेतद्यक्षमिति ॥ १०॥
+                </div>
+                <div class="narr-trans">
+                    "Then they said to Vāyu: 'O Vāyu, find out — what is this yakṣa?' 'So be it.' He rushed at it. It
+                    said to him: 'Who are you?' 'I am Vāyu, I am Mātariśvan,' he said. 'What power is in you?' 'I can
+                    take up all this that exists on the earth.' It placed a blade of grass before him: 'Take this up.'
+                    He rushed at it with full speed. He could not take it up. From that very place he returned: 'I could
+                    not understand what this yakṣa is.'"
+                </div>
+            </div>
+            <div class="body-text">
+                <h3 class="sub-head">Mātariśvan — Vāyu's Cosmic Identity</h3>
+                <p>
+                    As Agni identified himself as Jātaveda, Vāyu identifies himself as <em>Mātariśvan</em> — literally
+                    "the one who swells/moves in the mother (mātar)," meaning the one who fills cosmic space
+                    (ether/ākāśa) with movement. Mātariśvan is the mythological name for the primordial cosmic wind, the
+                    breath of the cosmos, the carrier of fire from heaven to earth (in the Ṛgveda: Mātariśvan brought
+                    fire to humans, making him the cosmic Prometheus). As Mātariśvan, Vāyu claims to carry all things on
+                    earth.
+                </p>
+                <p>
+                    The parallel structure of the Agni and Vāyu episodes — identical dialogue structure, identical test
+                    (the same blade of grass), identical failure — is not accidental repetition but deliberate
+                    pedagogical doubling. Two episodes are necessary because Agni and Vāyu represent two fundamentally
+                    different types of power: Agni = transformation (qualitative change), Vāyu = translation (movement
+                    from place to place). Between them, they cover the entire domain of physical causation: everything
+                    that happens either changes qualitatively (burns, cooks, transforms) or moves spatially (blows,
+                    carries, displaces). By demonstrating that both types of causal power fail before the blade of
+                    grass, the narrative exhausts the entire domain of physical causation. Neither transformation nor
+                    translation is the ground-power of events — that ground is Brahman.
+                </p>
+            </div>
+            <div class="word-analysis">
+                <div class="word-head">
+                    <span class="word-dev">आदद्याम्</span> <span class="word-roman">Ādadyām</span>
+                    <span class="word-tag">Optative Active — "I Could Take Up"</span>
+                </div>
+                <div class="word-body">
+                    <span class="label">Grammatical form</span>
+                    <p>
+                        <em>Ā + √dā/ad</em> (to take, to take up, to grasp) + <em>yam</em> (1st person optative): "I
+                        could/would take up." The optative mood (potential/conditional) is carefully chosen: Vāyu does
+                        not say "I will burn all" (future, definite) but "I could take up all" (optative, potential).
+                        This reflects Vāyu's slightly more modest self-presentation compared to Agni's confident "I burn
+                        all" — Vāyu claims potential capacity, not guaranteed performance. Yet even this potential
+                        capacity fails before the blade of grass.
+                    </p>
+                    <span class="label">ā- prefix</span>
+                    <p>
+                        The ā- prefix to √dā (to take) intensifies: not merely "to take" but "to take entirely, to take
+                        to oneself, to receive completely." Vāyu claims the capacity to completely gather and take up
+                        everything on earth — a cosmological claim for the comprehensiveness of wind's carrying power.
+                        This comprehensive claim is then tested by a single blade of grass, which cannot be moved.
+                    </p>
+                </div>
+            </div>
+            <div class="neuro-callout">
+                <p>
+                    <strong>Vāyu as Prāṇic Intelligence:</strong> If Agni represents the analytical intellect, Vāyu (as
+                    Mātariśvan) represents the prāṇic or motivational intelligence — the life-force that carries
+                    intention from thought to action, that moves information across neural networks, that coordinates
+                    all voluntary movement. In Vedic physiology, the five prāṇas (prāṇa, apāna, samāna, udāna, vyāna)
+                    are subdivisions of Mātariśvan's carrying function. The test of Vāyu demonstrates that even the
+                    complete motivational system — all five prāṇas at full capacity — cannot move the most humble object
+                    when Brahman withholds the enabling power. Neurologically: the motor cortex, basal ganglia,
+                    cerebellum, and all voluntary movement circuits, running at full capacity, cannot initiate a single
+                    movement without the prior awareness-ground that enables all neural activity. Intention cannot lift
+                    a blade of grass when consciousness withdraws its enabling presence.
+                </p>
+            </div>
+            <div class="tag-strip">
+                <span class="tag">mātariśvan — cosmic-space dweller</span>
+                <span class="tag">ādadyām — optative of potential power</span>
+                <span class="tag">transformation vs translation — full causation domain</span>
+                <span class="tag">vāyu as prāṇic motivation</span>
+                <span class="tag">repeated test = exhaustive demonstration</span>
+            </div>
+        </article>
+        <hr class="section-break" />
+        <!-- ══════ SECTION XVII — INDRA ══════ -->
+        <article class="content" id="k3indra">
+            <span class="section-eyebrow">Section XVII · Khaṇḍa III §11–12</span>
+            <h1 class="section-title">
+                <span class="dev">इन्द्र का दृष्टिकोण — अदृश्य होना</span> Indra's Approach — Brahman Disappears
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <div class="narrative-block">
+                <span class="narr-label">Khaṇḍa III · §11–12 — Indra Episode</span>
+                <div class="narr-text">
+                    अथेन्द्रमब्रुवन् मघवन्नेतद्विजानीहि किमेतद्यक्षमिति तथेति तदभ्यद्रवत् तस्मात्तिरोदधे ॥ ११॥<br />
+                    स तस्मिन्नेवाकाशे स्त्रियमाजगाम बहुशोभमानामुमाँ हैमवतीं ताँहोवाच किमेतद्यक्षमिति ॥ १२॥
+                </div>
+                <div class="narr-trans">
+                    "Then they said to Indra: 'O Maghavan, find out — what is this yakṣa?' 'So be it.' He rushed at it.
+                    From him [before him] it disappeared. In that very space he encountered a woman of great beauty —
+                    Umā Haimavatī. He said to her: 'What is this yakṣa?'"
+                </div>
+            </div>
+            <div class="body-text">
+                <h3 class="sub-head">Indra — Why the King of Gods?</h3>
+                <p>
+                    The narrative has deliberately escalated: Agni (cosmic transformation), Vāyu (cosmic movement), and
+                    now Indra — the king of the gods, the supreme divine intelligence, the wielder of the vajra
+                    (thunderbolt), the defeater of Vṛtra. In the Vedic hierarchy, Indra is the highest executive power
+                    of the cosmos. If the cosmic powers of fire and wind could not identify Brahman, surely the supreme
+                    intelligence can? The escalation builds expectation — and the reversal is all the more dramatic:
+                    Brahman doesn't even wait for Indra's question. It <em>disappears</em>.
+                </p>
+                <p>
+                    The word <em>tiroddadhe</em> — from <em>tiras</em> (across, beyond, concealing) + <em>√dhā</em> (to
+                    place, to put): "it concealed itself, it disappeared behind a veil" — is the most philosophically
+                    rich verb in Khaṇḍa III. Brahman does not run away from Indra. It becomes invisible — not absent but
+                    invisible. The ground-consciousness does not cease to be the ground when the king of faculties
+                    approaches; it simply becomes the space (<em>ākāśa</em>) in which he now stands. Brahman's
+                    disappearance is not retreat but transformation into substrate.
+                </p>
+                <h3 class="sub-head">Why Indra Exceeds Agni and Vāyu</h3>
+                <p>
+                    Śaṅkara and Sureśvarācārya both note that Indra's incomplete encounter with Brahman — even the
+                    encounter of approaching and finding it vanished — constitutes a closer contact than Agni's or
+                    Vāyu's. Agni and Vāyu faced Brahman and were tested by it; Indra approached and Brahman itself
+                    moved. The asymmetry is instructive: Brahman withdrew from Indra's approach, which means Brahman
+                    <em>engaged</em> with Indra's approach in a different way. And then — in the same space where
+                    Brahman was — Umā appears. Indra finds himself standing in the sacred space of Brahman's presence,
+                    about to receive instruction. His very nearness was sufficient preparation.
+                </p>
+            </div>
+            <div class="word-analysis">
+                <div class="word-head">
+                    <span class="word-dev">तिरोदधे</span> <span class="word-roman">Tiroddadhe</span>
+                    <span class="word-tag">Perfect Middle — Disappearance / Concealment</span>
+                </div>
+                <div class="word-body">
+                    <span class="label">Root and form</span>
+                    <p>
+                        <em>Tiras</em> (across, beyond, concealing — Vedic adverb/prefix, related to Latin
+                        <em>trans</em>) + <em>√dhā</em> (to place, put) + perfect middle <em>-e</em>: "it placed itself
+                        beyond [the range of perception]." Not <em>it went away</em> (√gam) but
+                        <em>it placed itself across/beyond</em>. The distinction is crucial: Brahman does not travel
+                        away from Indra — it remains exactly where it was but becomes the ākāśa (space) rather than a
+                        visible yakṣa form. This is the teaching: the witness-consciousness is always present as the
+                        space of experience; it is simply not visible as an object within that space.
+                    </p>
+                    <span class="label">Philosophical significance</span>
+                    <p>
+                        The word <em>tiroddadhe</em> also appears in descriptions of the sun setting behind the horizon
+                        — the sun doesn't cease to exist; it places itself across (tiras) the visible horizon. Brahman's
+                        disappearance before Indra is the cosmic analog: the absolute doesn't cease being present; it
+                        places itself across the threshold of objectivity. Indra, trained to seek objects, cannot find
+                        what has become the space of all seeking.
+                    </p>
+                </div>
+            </div>
+            <div class="word-analysis">
+                <div class="word-head">
+                    <span class="word-dev">मघवन्</span> <span class="word-roman">Maghavan</span>
+                    <span class="word-tag">Indra's Vedic Title — The Bountiful One</span>
+                </div>
+                <div class="word-body">
+                    <span class="label">Etymology</span>
+                    <p>
+                        <em>Magha</em> (gift, wealth, bountiful gift) + <em>van</em> (possessing, characterized by):
+                        "the one possessing wealth/bounty." Indra as Maghavan is the cosmic gift-giver, the one who
+                        pours rain (soma) from the heavens and enables the harvest. In the context of the Kena
+                        narrative, addressing Indra as "the bountiful one" is subtly ironic: the one who gives bounty to
+                        all cannot receive the greatest gift — recognition of Brahman — on his own terms. He must
+                        receive it from Umā, the goddess of grace.
+                    </p>
+                </div>
+            </div>
+            <div class="tag-strip">
+                <span class="tag">tiroddadhe — beyond objectivity</span>
+                <span class="tag">ākāśa as brahman's visible absence</span>
+                <span class="tag">maghavan — the bountiful one</span>
+                <span class="tag">indra's nearness as preparation</span>
+                <span class="tag">escalating divine hierarchy</span>
+            </div>
+        </article>
+        <hr class="section-break" />
+        <!-- ══════ SECTION XVIII — UMA HAIMAVATI ══════ -->
+        <article class="content" id="k4uma">
+            <span class="section-eyebrow">Section XVIII · Khaṇḍa IV §1–3</span>
+            <h1 class="section-title">
+                <span class="dev">उमा हैमवती — देवी की शिक्षा</span> Umā Haimavatī — The Goddess Teacher
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <div class="narrative-block">
+                <span class="narr-label">Khaṇḍa IV · §1–3 — Umā's Revelation</span>
+                <div class="narr-text">
+                    सा ब्रह्मेति होवाच ब्रह्मणो वा एतद्विजये महीयध्वमिति ततो हैव विदाञ्चकार ब्रह्मेति ॥ १॥<br />
+                    तस्माद्वा एते देवा अतितरामिवान्यान्देवान् यदग्निर्वायुरिन्द्रस्ते ह्येनन्नेदिष्ठं पस्पर्शुः ते
+                    ह्येनत्प्रथमो विदाञ्चकार ब्रह्मेति ॥ २॥<br />
+                    तस्माद्वा इन्द्रोऽतितरामिवान्यान्देवान् स ह्येनन्नेदिष्ठं पस्पर्श स ह्येनत्प्रथमो विदाञ्चकार
+                    ब्रह्मेति ॥ ३॥
+                </div>
+                <div class="narr-trans">
+                    "She said: 'It is Brahman. In Brahman's victory you were exalted.' From that alone he recognized:
+                    'It is Brahman.' Therefore, these gods — Agni, Vāyu, and Indra — surpass the other gods, as it were,
+                    for they touched it most nearly; they first recognized: 'It is Brahman.' And therefore Indra
+                    surpasses the other gods, as it were, for he touched it most nearly; he first recognized: 'It is
+                    Brahman.'"
+                </div>
+            </div>
+            <div class="character-card">
+                <span class="char-name-dev">उमा हैमवती</span>
+                <span class="char-name-roman">Umā Haimavatī — The Mountain-Born Goddess</span>
+                <p>
+                    <strong>Umā:</strong> from √uma or related to the root of <em>um</em> (O! — an exclamation) or
+                    <em>umā</em> (flax plant, associated with golden color). In the Purāṇic tradition, Umā is Pārvatī —
+                    the daughter of Himalaya (Haimavatī: daughter of Himavat, the mountain). She is the śakti of Śiva,
+                    the feminine power of cosmic consciousness. In this Upaniṣadic context, she appears in her most
+                    ancient role: not as the consort of Śiva but as the direct embodiment and teacher of jñāna.
+                </p>
+                <p>
+                    The Kena Upaniṣad is among the earliest texts to explicitly identify a goddess as the teacher of the
+                    highest knowledge. Umā's appearance is not mythological decoration — it is the Upaniṣad's statement
+                    that recognition (<em>vijñāna</em>) of Brahman comes not through masculine intellectual conquest
+                    (Agni's burning, Vāyu's force, Indra's kingship) but through the feminine quality of grace, beauty,
+                    and direct gift. Śaṅkara calls Umā here an embodiment of <em>vidyā</em> — wisdom as a living
+                    presence, not as an abstract principle.
+                </p>
+            </div>
+            <div class="body-text">
+                <h3 class="sub-head">The Two-Word Teaching</h3>
+                <p>
+                    Umā's entire teaching consists of four words: <em>brahma iti hovāca</em> — "she said: 'It is
+                    Brahman.'" This is the most economical enlightenment instruction in the Upaniṣadic corpus. No
+                    elaboration, no qualification, no philosophical argument. After the three gods' failed attempts to
+                    identify the yakṣa through their own faculties, Umā simply names it. The naming — <em>brahma</em> —
+                    is the teaching. And immediately: <em>tato haiva vidāñcakāra brahma iti</em> — "from that alone,
+                    Indra recognized: 'It is Brahman.'"
+                </p>
+                <p>
+                    The word <em>vidāñcakāra</em> is a complex grammatical form: periphrastic perfect of √vid (to know)
+                    — <em>vidām</em> (accusative of the verbal noun, an archaic accusative of cognate object) +
+                    <em>cakāra</em> (perfect of √kṛ: to do/make). Literally: "he made a knowing / he accomplished the
+                    knowing." The periphrastic perfect in Sanskrit is used for roots whose regular perfect forms were
+                    phonologically awkward or archaic — it signals the antiquity of the expression. The recognition is
+                    grammatically performed as an <em>act</em> (cakāra = he made/accomplished) — not a passive reception
+                    but an active achievement. Yet it was accomplished in an instant, in response to a single word from
+                    the goddess.
+                </p>
+                <h3 class="sub-head">Why a Goddess? The Epistemology of Grace</h3>
+                <p>
+                    The question of why Brahman's recognition is mediated through Umā — a feminine figure, a goddess of
+                    grace and beauty — is among the most discussed features of this Upaniṣad. Several interpretive
+                    levels coexist:
+                </p>
+                <p>
+                    <strong>Pragmatic level:</strong> After three failures by masculine divine powers (conquering fire,
+                    cosmic wind, royal intelligence), the text demonstrates that Brahman is not recognized through
+                    power-based approaches. The feminine appearance of the mediator signals a different mode:
+                    receptivity rather than conquest, grace rather than force.
+                </p>
+                <p>
+                    <strong>Philosophical level:</strong> Umā as <em>vidyā-śakti</em> (the power of wisdom) is herself
+                    inseparable from Brahman — she is not a separate being teaching about Brahman but Brahman's own
+                    self-revealing power. When she says "It is Brahman," she is Brahman's own recognition of itself
+                    through the medium of a receptive seeker.
+                </p>
+                <p>
+                    <strong>Tantric level:</strong> In the Śrīvidyā tradition: Umā is the goddess of the ājñā-cakra —
+                    the point of recognition, the third eye. Her appearance "in the same space where Brahman was" is a
+                    description of the ājñā experience: in the space left by the dissolution of all the faculties'
+                    attempts, the recognition-power of awareness itself becomes visible. Umā is the face of awareness
+                    recognizing itself.
+                </p>
+            </div>
+            <div class="uma-frame">
+                <p>
+                    <strong>The Pedagogy of "It Is Brahman":</strong> Consider the structure of Umā's teaching from the
+                    student's perspective. Indra has arrived in the space where the yakṣa stood. He is standing in the
+                    presence of something unidentified — an open, unknowing, alert state. In this state, without
+                    defensiveness, without the tools of analytical conquest (which Agni and Vāyu brought and which
+                    failed), he asks: "What is this yakṣa?" Umā says: "It is Brahman."
+                </p>
+                <p>
+                    In this moment, the conditions are perfect for recognition: the seeker has been humbled by two
+                    previous failures (witnessed through Agni and Vāyu), stands in alert openness, asks without the
+                    agenda of conquest, and receives a direct, unqualified answer. The directness is not a shortcut but
+                    the precision instrument: all three gods were given the same potential exposure to Brahman, but only
+                    the one who arrived in openness — after the analytical tools had failed — could receive "It is
+                    Brahman" as a recognition rather than another data point to process.
+                </p>
+                <p>
+                    <strong>Śaṅkara:</strong> "Umā's teaching is not information about Brahman — it is a pointing that
+                    can only be received by one whose faculties have already been quieted by the encounter with the
+                    unknown. The three words are a mirror held up to Indra's own awareness: in the space of his
+                    not-knowing, the recognition arises."
+                </p>
+            </div>
+            <div class="word-analysis">
+                <div class="word-head">
+                    <span class="word-dev">नेदिष्ठम् पस्पर्शुः</span>
+                    <span class="word-roman">Nediṣṭhaṃ Paspṛśuḥ</span>
+                    <span class="word-tag">Superlative + Perfect — They Touched Most Closely</span>
+                </div>
+                <div class="word-body">
+                    <span class="label">nediṣṭham — superlative of nearness</span>
+                    <p>
+                        <em>Antike</em> (near) → <em>nedīyas</em> (comparative: nearer) →
+                        <em>nediṣṭha</em> (superlative: nearest, most closely). The three gods — Agni, Vāyu, Indra — are
+                        said to have "touched Brahman most closely." Their failed attempts, far from being failures,
+                        constituted the closest approach any divine being had made. The encounter with Brahman — even an
+                        encounter that does not yield recognition — leaves a mark. The text honors the attempt:
+                        approaching Brahman with any sincere purpose, even without success, constitutes "touching it
+                        most closely."
+                    </p>
+                    <span class="label">paspṛśuḥ — perfect plural of contact</span>
+                    <p>
+                        <em>Paspṛśuḥ</em> (perfect 3rd plural of √spṛś: to touch): "they have touched" — with the
+                        permanent relevance of the Sanskrit perfect. The contact is not past and gone but a completed
+                        act whose effects remain. Agni touched Brahman and was changed by the touch — even without
+                        recognition. Vāyu touched it and was changed. Indra touched it most closely and, prepared by the
+                        accumulated wisdom of that encounter, received recognition from Umā. The "touching" is not
+                        cognitive recognition but proximity of being — being in the presence of Brahman changes the
+                        being even without full recognition.
+                    </p>
+                </div>
+            </div>
+            <div class="tag-strip">
+                <span class="tag">brahma iti — two-word teaching</span>
+                <span class="tag">vidāñcakāra — periphrastic perfect of recognition</span>
+                <span class="tag">umā as vidyā-śakti</span>
+                <span class="tag">receptivity vs conquest epistemology</span>
+                <span class="tag">nediṣṭham — superlative of nearness</span>
+                <span class="tag">paspṛśuḥ — perfect of divine contact</span>
+                <span class="tag">ājñā as recognition space</span>
+            </div>
+        </article>
+        <hr class="section-break" />
+        <!-- ══════ SECTION XIX — ADESA ══════ -->
+        <article class="content" id="k4adesa">
+            <span class="section-eyebrow">Section XIX · Khaṇḍa IV §4–6</span>
+            <h1 class="section-title">
+                <span class="dev">आदेश — विद्युत् और मन</span> The Teaching Signs — Lightning, Mind, and the ādeśa
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <div class="narrative-block">
+                <span class="narr-label">Khaṇḍa IV · §4–6</span>
+                <div class="narr-text">
+                    तस्यैष आदेशो यदेतद्विद्युतो व्यद्युतदा३ इतीन्न्यमीमिषदा३ इत्यधिदैवतम् ॥ ४॥<br />
+                    अथाध्यात्मं यद्देतद्गच्छतीव च मनोऽनेन चैतदुपस्मरत्यभीक्ष्णँ सङ्कल्पः ॥ ५॥<br />
+                    तद्ध तद्वनं नाम तद्वनमित्युपासितव्यं स य एतदेवं वेदाभि हैनँ सर्वाणि भूतानि संवाञ्छन्ति ॥ ६॥
+                </div>
+                <div class="narr-trans">
+                    "Its indicator is this: as lightning flashes (ā — iti), as the eye blinks (ā — iti) — this is with
+                    reference to the divine (adhidaivata). Now with reference to the self (adhyātma): as the mind seems
+                    to go there, and through it, one remembers repeatedly — this is saṅkalpa (the faculty of
+                    willing/resolving). [5] That, known as tad-vana (that-which-is-loved / that forest), is to be
+                    meditated upon as 'tad-vana.' He who knows it thus — all beings long toward him."
+                </div>
+            </div>
+            <div class="body-text">
+                <h3 class="sub-head">The ādeśa — The Gestural Indication</h3>
+                <p>
+                    Having identified the yakṣa as Brahman, Khaṇḍa IV now gives Indra — and through him, the reader —
+                    something more than a name: it gives an <em>ādeśa</em> — literally "that which points toward" (ā +
+                    √diś: to point, to indicate). The ādeśa is not a description of Brahman but a gestural indication —
+                    like pointing rather than naming. Śaṅkara calls this the
+                    <em>upamāna-pramāṇa</em> (analogy-as-knowledge-instrument): not a direct definition but a suggestive
+                    likeness.
+                </p>
+                <p>
+                    The two analogies chosen — lightning and eye-blink — are not arbitrary. Both share a critical
+                    characteristic: they are instantaneous, threshold events that exist at the boundary between
+                    non-being and being. Lightning: the sky is dark; then instantly, in a single moment, the entire
+                    landscape is illuminated; then dark again. The illumination was real, total, complete — and utterly
+                    instantaneous. The eye-blink: the eye is open (seeing everything); then for a fraction of a second,
+                    total darkness; then open again. In both: the transition from non-presence to presence happens in a
+                    single, instantaneous threshold-crossing.
+                </p>
+                <p>
+                    Brahman's recognition is like this: not a gradual accumulation of understanding but an instantaneous
+                    <em>flash</em> of total recognition — which was always already the case, but which becomes conscious
+                    only in that single threshold-moment. The ādeśa is pointing to the <em>quality</em> of recognition,
+                    not the content of what is recognized.
+                </p>
+            </div>
+            <div class="word-analysis">
+                <div class="word-head">
+                    <span class="word-dev">विद्युत् व्यद्युतत्</span> <span class="word-roman">Vidyut Vyadyutat</span>
+                    <span class="word-tag">Lightning — The First Gestural Sign</span>
+                </div>
+                <div class="word-body">
+                    <span class="label">Etymology of vidyut</span>
+                    <p>
+                        <strong>Vidyut</strong>: vi (apart, distinctly) + √dyut (to shine, to blaze, to flash): "that
+                        which shines apart/distinctly" — lightning. The same root √dyut gives <em>dyaus</em> (sky,
+                        heaven), <em>deva</em> (the shining ones, the gods), Latin <em>deus</em> (god), Greek
+                        <em>Zeus</em>. Lightning is the most instantaneous visible flash — all light, appearing and
+                        disappearing faster than the eye can track. Note that <em>vidyā</em> (knowledge/wisdom) comes
+                        from √vid (to know) — but the phonological proximity to <em>vidyut</em> (lightning) is
+                        exploited: true knowledge (vidyā) is like lightning (vidyut) — instantaneous, total,
+                        disappearing from objectifiable memory but leaving the landscape permanently illuminated.
+                    </p>
+                    <span class="label">vyadyutat — imperfect of flashing</span>
+                    <p>
+                        <em>Vi + √dyut</em> + past imperfect active: "it flashed, it blazed" — with the imperfect
+                        indicating a particular past occurrence rather than habitual action. "As lightning
+                        <em>flashed</em>" — a specific remembered event of lightning, not lightning as a general
+                        phenomenon. The use of a specific past event grounds the analogy in experience: recall a moment
+                        when lightning illuminated everything instantly, and that quality of instantaneous total
+                        illumination is the quality of Brahman-recognition.
+                    </p>
+                </div>
+            </div>
+            <div class="word-analysis">
+                <div class="word-head">
+                    <span class="word-dev">तद्वनम्</span> <span class="word-roman">Tad-vanam</span>
+                    <span class="word-tag">Khaṇḍa IV §6 — The Most Beloved Thing</span>
+                </div>
+                <div class="word-body">
+                    <span class="label">Etymology — two interpretations</span>
+                    <p>
+                        <em>Tad-vana</em>: Śaṅkara gives two derivations that are both accepted as simultaneously valid.
+                        (1) <em>tad</em> (that — the demonstrative of the transcendent) + <em>vana</em> (forest,
+                        wilderness, water, refreshment): "that forest / that refreshment" — Brahman as the primordial
+                        forest of existence, the cool refreshing space of total being, the wild ground of all cultivated
+                        knowing. (2) <em>tad</em> + <em>van-</em> (from √van: to love, to desire, to delight in): "that
+                        which is loved / that which is delighted in" — Brahman as the most beloved, the ultimately
+                        desirable. The ambiguity is intentional: Brahman is both the ground-space (forest) and the most
+                        beloved (loved-thing). It is both the field and the flower, both the container and the most
+                        desired content.
+                    </p>
+                    <span class="label">upāsitavyam — the gerundive</span>
+                    <p>
+                        <em>Upāsitavyam</em> (gerundive of upa + √ās: to sit near, to meditate upon): "that which is to
+                        be meditated upon / that which ought to be sat-near." This is the same root as
+                        <em>upaniṣad</em> and the same root as <em>upāsate</em> (they worship — used critically in
+                        Khaṇḍa I, Mantra 5). But here it is affirmative: tad-vanam IS to be meditated upon — not as an
+                        object-of-worship (which Khaṇḍa I criticized) but as the love-object of all being, the ground of
+                        all longing. The gerundive creates an ethical-spiritual obligation: knowing tad-vanam, one
+                        <em>must</em> meditate on it in this way.
+                    </p>
+                </div>
+            </div>
+            <div class="word-analysis">
+                <div class="word-head">
+                    <span class="word-dev">सङ्कल्पः</span> <span class="word-roman">Saṅkalpaḥ</span>
+                    <span class="word-tag">The Faculty of Resolve</span>
+                </div>
+                <div class="word-body">
+                    <span class="label">Etymology and function</span>
+                    <p>
+                        <em>Sam</em> (completely, together) + √kḷp (to be adapted, to be fit for, to conceive of): "the
+                        complete-fitting-together" — the faculty of intention, resolve, and will. Saṅkalpa is the mental
+                        event of forming a definite intention — the moment when diffuse wishing crystallizes into
+                        purposeful resolve. In Vedic cosmology: creation itself begins with Brahman's saṅkalpa ("may I
+                        be many" — <em>so'kāmayata</em> in Chāndogya VI.2.3). Saṅkalpa is the first stirring of will
+                        from stillness, the beginning of the movement from the unmanifest to the manifest.
+                    </p>
+                    <span class="label">In this context</span>
+                    <p>
+                        The <em>adhyātma</em> (inner/self-related) correlate of the lightning analogy is: "as the mind
+                        seems to go there (to Brahman), and through it one repeatedly remembers — this is saṅkalpa." The
+                        mind's movement toward Brahman is not an intentional intellectual journey but a saṅkalpa — a
+                        recurring, repeated pull, a "remembering" (<em>upasmarat</em>) that keeps returning to the
+                        source of all resolve. Brahman is not the destination of willful seeking but the direction to
+                        which all willing naturally orients — the magnetic north of all saṅkalpa.
+                    </p>
+                </div>
+            </div>
+            <div class="tag-strip">
+                <span class="tag">ādeśa — gestural indication vs definition</span>
+                <span class="tag">vidyut — lightning as quality of recognition</span>
+                <span class="tag">tad-vana — the most beloved / the forest</span>
+                <span class="tag">saṅkalpa — the resolve toward Brahman</span>
+                <span class="tag">adhidaivata / adhyātma — two levels of teaching</span>
+                <span class="tag">upāsitavyam — gerundive of obligation</span>
+            </div>
+        </article>
+        <hr class="section-break" />
+        <!-- ══════ SECTION XX — K4 CONCLUSION ══════ -->
+        <article class="content" id="k4conclusion">
+            <span class="section-eyebrow">Section XX · Khaṇḍa IV §7–9</span>
+            <h1 class="section-title">
+                <span class="dev">तपो-दम-कर्म — प्रतिष्ठा</span> Ethics, Tapas, and the Highest World — The Practical
+                Foundation
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <div class="narrative-block">
+                <span class="narr-label">Khaṇḍa IV · §7–9</span>
+                <div class="narr-text">
+                    उपनिषदं भो ब्रूहीत्युक्ता त उपनिषद्ब्राह्मीं वाव त उपनिषदमब्रूमेति ॥ ७॥<br />
+                    तस्यै तपो दमः कर्मेति प्रतिष्ठा वेदाः सर्वाङ्गानि सत्यमायतनम् ॥ ८॥<br />
+                    यो वा एतामेवं वेदापहत्य पाप्मानमनन्ते स्वर्गे लोके ज्येये प्रतितिष्ठति प्रतितिष्ठति ॥ ९॥
+                </div>
+                <div class="narr-trans">
+                    "'Sir, speak the Upaniṣad to me.' 'The Upaniṣad has indeed been spoken to you. We have told you the
+                    Brahmic Upaniṣad.' [7] Its foundation is tapas (austerity), dama (self-control), and karma (action).
+                    The Vedas are all its limbs; truth is its dwelling-place. [8] He who knows this thus, having cast
+                    away sin, is established in the infinite, in the highest, most excellent world. He is established,
+                    truly established. [9]"
+                </div>
+            </div>
+            <div class="body-text">
+                <h3 class="sub-head">§7 — The Meta-Statement</h3>
+                <p>
+                    The student asks for the Upaniṣad — the deepest teaching — after receiving everything in Khaṇḍas
+                    I–IV. The teacher's answer is remarkable: "The Upaniṣad has been told to you." The entire teaching
+                    of the four Khaṇḍas — the questions, the negations, the narrative, the goddess's revelation, the
+                    lightning analogy — that entire teaching <em>is</em> the Upaniṣad. There is no further, deeper
+                    teaching that the student has not yet received. The request for "the Upaniṣad" after the teaching is
+                    complete reveals that the student is still looking for something additional, still expecting that
+                    recognition comes from receiving more content. The teacher refuses: "You have already received it.
+                    The Brahmic Upaniṣad was the teaching just given."
+                </p>
+                <p>
+                    This is the pedagogical masterstroke of the Kena: it refuses to give the student a final
+                    encapsulated teaching different from the teaching already given. The recognition being pointed to is
+                    not at the end of the teaching — it is in the teaching itself. <em>Pratibodhaviditam</em> — known in
+                    every act of knowing: the knowing has been present throughout.
+                </p>
+                <h3 class="sub-head">§8 — The Three Foundations</h3>
+                <p>
+                    The three foundations of the Brahma-upaniṣad are: <em>tapas</em> (austerity — disciplined control of
+                    the body and senses, creation of inner heat and intensity), <em>dama</em> (self-restraint — the
+                    control of the sense-powers' outward movement), and <em>karma</em> (action — the fulfillment of
+                    one's appropriate duties). These three are the <em>pratiṣṭhā</em> (foundation, supporting base) of
+                    the teaching — not its content but its ground. Without these three, the teaching cannot take root in
+                    the practitioner's life.
+                </p>
+                <p>
+                    The word <em>pratiṣṭhā</em> (from <em>prati + √sthā</em>: to stand firmly, to be established): "that
+                    which stands against [the current of distraction] / the firm ground." The Vedas are called
+                    <em>sarvāṅgāni</em> (all its limbs/members) — the Vedic corpus is the body of the teaching, the
+                    supporting skeletal structure. And <em>satyam āyatanam</em> — "truth is the dwelling-place":
+                    <em>āyatana</em> (abode, dwelling, the place where something resides) indicates that truth
+                    (<em>satya</em>) is not merely a principle but the actual home-ground of this teaching. The
+                    Brahma-Upaniṣad lives in truth.
+                </p>
+            </div>
+            <div class="word-analysis">
+                <div class="word-head">
+                    <span class="word-dev">अपहत्य पाप्मानम्</span> <span class="word-roman">Apahatya Pāpmānam</span>
+                    <span class="word-tag">Gerund + Accusative — Casting Away Sin</span>
+                </div>
+                <div class="word-body">
+                    <span class="label">apahatya — gerund of removal</span>
+                    <p>
+                        <em>Apa + √han</em> (to strike, to kill) + gerund suffix <em>-ya</em>: "having struck away,
+                        having cast off." The same root √han that appeared in Khaṇḍa I of the Īśāvāsya as
+                        <em>ātma-han</em> (self-killer). Here in positive form: the one who knows is the one who has
+                        <em>apahatya</em> (struck away) sin/limitation. The knowledge of Brahman is itself the
+                        striking-away — not as a consequence of virtue achieved before knowledge, but as the
+                        simultaneous result of recognition.
+                    </p>
+                    <span class="label">pāpmānam</span>
+                    <p>
+                        <em>Pāpman</em> (sin, evil, limitation — from √pap or related to <em>pāpa</em>): in Vedic usage,
+                        not merely moral wrongdoing but <em>limitation as such</em> — the fundamental finitude and
+                        boundedness of the unrecognized self. The knowledge of Brahman removes not just moral defects
+                        but the root-limitation of identification with the finite. This is why Khaṇḍa IV §9 says "in the
+                        infinite world" — the one who knows Brahman is already in the infinite, because the recognition
+                        of the infinite removes the contraction of the finite.
+                    </p>
+                </div>
+            </div>
+            <div class="word-analysis">
+                <div class="word-head">
+                    <span class="word-dev">प्रतितिष्ठति प्रतितिष्ठति</span>
+                    <span class="word-roman">Pratitisṭhati Pratitisṭhati</span>
+                    <span class="word-tag">Doubled Verb — The Emphasis of Establishment</span>
+                </div>
+                <div class="word-body">
+                    <span class="label">The doubled final verb</span>
+                    <p>
+                        The Upaniṣad closes with the same verb repeated twice: <em>pratitisṭhati pratitisṭhati</em> —
+                        "is established, is truly established." This doubling is grammatically unusual (no new subject
+                        or condition is added between the two occurrences) and is therefore deliberate emphasis. The
+                        establishment in the highest world is being asserted twice to confirm its permanence. This is
+                        not a temporary achievement that might slip away — it is a permanent establishment. The
+                        repetition performs what it describes: the doubled assertion is itself an enactment of firmness.
+                    </p>
+                    <span class="label">Root: √sthā</span>
+                    <p>
+                        <em>Prati + √sthā</em>: to stand against, to stand firmly established, to have a firm footing.
+                        The highest world of the knower is not a location visited but a ground stood upon.
+                        <em>Prati-</em> (against, firmly in opposition to the current) gives the sense of unshakeable
+                        establishment — established against the current of saṃsāra, of ignorance, of the perpetual flux
+                        of limited identification.
+                    </p>
+                </div>
+            </div>
+            <div class="tag-strip">
+                <span class="tag">the upaniṣad already spoken — meta-teaching</span>
+                <span class="tag">tapas-dama-karma — three foundations</span>
+                <span class="tag">satyam āyatanam — truth as dwelling</span>
+                <span class="tag">apahatya pāpmānam — knowledge removes limitation</span>
+                <span class="tag">pratitisṭhati doubled — permanent establishment</span>
+                <span class="tag">pratiṣṭhā — standing against the current</span>
+            </div>
+        </article>
+        <hr class="section-break" />
+        <!-- ══════ SECTION XXI — SANDHI KHANDAS III–IV ══════ -->
+        <article class="content" id="sandhi2">
+            <span class="section-eyebrow">Section XXI</span>
+            <h1 class="section-title">
+                <span class="dev">सन्धि-विश्लेषणम् — खण्ड III–IV</span> Complete Sandhi Analysis — Khaṇḍas III &amp; IV
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <div class="sandhi-pair">
+                <span class="sandhi-before">ब्रह्म + ह</span> <span class="sandhi-arrow">→</span>
+                <span class="sandhi-after">ब्रह्म ह</span> <span class="sandhi-rule">ha — the narrative particle</span>
+                <div class="sandhi-note">
+                    The particle <em>ha</em> (used in Vedic narrative prose to mark a statement as historically
+                    received/traditional) preserves its independence. No sandhi occurs between brahma and ha. The
+                    separation is philosophically significant: Brahman (brahma) is not merged into the narrative
+                    particle (ha) — truth and tradition are adjacent but distinct. The story is about Brahman; it is not
+                    Brahman itself.
+                </div>
+            </div>
+            <div class="sandhi-pair">
+                <span class="sandhi-before">अस्माकम् + एव</span> <span class="sandhi-arrow">→</span>
+                <span class="sandhi-after">अस्माकमेवायम्</span>
+                <span class="sandhi-rule">Guṇa: a+e→e (with compression)</span>
+                <div class="sandhi-note">
+                    "Ours alone — this victory" — the gods' pride speech. The sandhi fuses "of ours" (asmākam) with
+                    "alone" (eva) and "this" (ayam) into a single rushing phrase. The phonological compression of three
+                    words into one continuous sound enacts the quality of pride: the possessive and the exclusive and
+                    the demonstrative collapse into one undifferentiated claim. Pride in Sanskrit sounds like three
+                    concepts compressed into indistinguishable unity.
+                </div>
+            </div>
+            <div class="sandhi-pair">
+                <span class="sandhi-before">तत् + न</span> <span class="sandhi-arrow">→</span>
+                <span class="sandhi-after">तन्न शशाक</span>
+                <span class="sandhi-rule">Consonant: t+n → nn (assimilation)</span>
+                <div class="sandhi-note">
+                    The object "it" (tat, neuter) followed by "not" (na) assimilates to produce the double-nasal tanna.
+                    The doubling of the nasal creates phonemic emphasis: the failure is complete, resonant, nasal — the
+                    double-n of "he could-not" reverberates in the nasal passage, creating acoustic emphasis on the
+                    negation. The physics of failure are embedded in the phonology: the doubled nasal resonates like the
+                    humming of an inability.
+                </div>
+            </div>
+            <div class="sandhi-pair">
+                <span class="sandhi-before">तस्मात् + तिरः + दधे</span> <span class="sandhi-arrow">→</span>
+                <span class="sandhi-after">तस्मात्तिरोदधे</span>
+                <span class="sandhi-rule">Multiple: t+t preserved; aḥ→o (visisarga sandhi)</span>
+                <div class="sandhi-note">
+                    The most complex sandhi in the narrative. <em>Tasmāt</em> (from that) +
+                    <em>tiras</em> (across/beyond) + <em>dadhē</em> (placed): the visarga of <em>tasmāt</em> becomes
+                    <em>o</em> before the voiced <em>d</em> of <em>dadhē</em>, and <em>tiras</em> fuses with
+                    <em>dadhē</em> into <em>tiroddadhe</em>. The phonological compression of three words — "from him /
+                    across / placed itself" — into a single compound verb enacts the very disappearance it describes.
+                    Brahman's concealment is itself a sandhi: the separate components of subject, direction, and action
+                    fuse into one indivisible event.
+                </div>
+            </div>
+            <div class="sandhi-pair">
+                <span class="sandhi-before">सा + ब्रह्म</span> <span class="sandhi-arrow">→</span>
+                <span class="sandhi-after">सा ब्रह्मेति</span>
+                <span class="sandhi-rule">No sandhi — deliberate pause</span>
+                <div class="sandhi-note">
+                    Umā's teaching opens with a conspicuous absence of sandhi: <em>sā</em> (she) and
+                    <em>brahma</em> (Brahman) are phonologically separated by a natural pause. The grammatical
+                    independence of subject and predicate enacts the teaching's clarity — the goddess and the truth she
+                    points to are distinct in speech so that what she says lands as an unambiguous pointing. When sandhi
+                    would blur the utterance, the text holds the words apart.
+                </div>
+            </div>
+            <div class="sandhi-pair">
+                <span class="sandhi-before">तपस् + दमः</span> <span class="sandhi-arrow">→</span>
+                <span class="sandhi-after">तपो दमः</span>
+                <span class="sandhi-rule">Visarga: aḥ→o before voiced consonant</span>
+                <div class="sandhi-note">
+                    <em>Tapas</em> (austerity) becomes <em>tapo</em> before the voiced <em>d</em> of <em>dama</em>. The
+                    three foundations — tapas, dama, karma — are linked by this smoothing sandhi into a flowing triad.
+                    The visarga-softening of tapas into tapo before dama mirrors their practical relationship: austerity
+                    (tapas) naturally flows into and enables self-restraint (dama). The phonology encodes the pedagogy.
+                </div>
+            </div>
+            <div class="sandhi-pair">
+                <span class="sandhi-before">प्रतितिष्ठति + प्रतितिष्ठति</span> <span class="sandhi-arrow">→</span>
+                <span class="sandhi-after">प्रतितिष्ठति प्रतितिष्ठति</span>
+                <span class="sandhi-rule">No sandhi — intentional separation</span>
+                <div class="sandhi-note">
+                    The doubled closing verb is deliberately not sandhi-joined. Each utterance of
+                    <em>pratitisṭhati</em> stands complete and independent — the establishment is stated, then stated
+                    again as a separate, equally complete act. If the two were fused by sandhi, they would become one
+                    word; instead they remain two identical but distinct proclamations. The repetition performs
+                    permanence: what was established once is established again, and again, without end.
+                </div>
+            </div>
+        </article>
+        <hr class="section-break" />
+        <!-- ══════ SECTION XXII — SAMASA ══════ -->
+        <article class="content" id="compounds2">
+            <span class="section-eyebrow">Section XXII</span>
+            <h1 class="section-title">
+                <span class="dev">समास-विश्लेषणम् — खण्ड III–IV</span> Samāsa Analysis — Compounds of Khaṇḍas III &amp;
+                IV
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <table class="analysis-table">
+                <thead>
+                    <tr>
+                        <th>Compound</th>
+                        <th>Type</th>
+                        <th>Components</th>
+                        <th>Meaning &amp; Significance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="dev">जातवेदस्</span><br /><em>Jātavedas</em></td>
+                        <td>Bahuvrīhi</td>
+                        <td>
+                            <em>jāta</em> (born) + <em>vedas</em> (wisdom/knowing): "one whose knowing encompasses
+                            all-born-things"
+                        </td>
+                        <td>
+                            Agni's cosmic title. Not "the knowing of the born" (tatpuruṣa) but "the one characterized by
+                            knowing-of-the-born" (bahuvrīhi). The compound indicates a property of Agni, not a
+                            description of his knowledge's content — he is defined by his omniscience of births. The
+                            irony of the Kena: this total-knower of the born cannot know the birthless.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="dev">मातरिश्वन्</span><br /><em>Mātariśvan</em></td>
+                        <td>Saptamī-tatpuruṣa</td>
+                        <td>
+                            <em>mātari</em> (in the mother/in space — locative) + <em>śvan</em> (moving, swelling,
+                            breathing): "the one who moves/swells in the mother (cosmic space)"
+                        </td>
+                        <td>
+                            Vāyu's ancient cosmic name. The locative tatpuruṣa locates Vāyu's identity inside space
+                            itself — he is not a being that moves through space but the movement within space, identical
+                            with it. This makes his failure before the blade of grass all the more absolute: the
+                            movement that constitutes cosmic space cannot move a single object when Brahman withdraws
+                            consent.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="dev">हैमवती</span><br /><em>Haimavatī</em></td>
+                        <td>Taddhita (vṛddhi derivative)</td>
+                        <td>
+                            <em>himavat</em> (the snow-mountain, Himalaya) + feminine suffix <em>-ī</em> with vṛddhi of
+                            initial syllable: "she who belongs to / is born of the snow-mountain"
+                        </td>
+                        <td>
+                            Umā's patronymic. The vṛddhi derivation (hi- → hai-) signals noble birth and divine lineage.
+                            "Daughter of Himalaya" connects Umā to the most stable, most enduring, most unshakeable
+                            feature of the Indian landscape. The goddess of recognition is born of the unmoveable
+                            mountain — her knowledge is as stable as the Himālayas, as enduring as stone, as elevated as
+                            the highest peak.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="dev">अधिदैवतम्</span><br /><em>Adhidaivatam</em></td>
+                        <td>Avyayībhāva</td>
+                        <td>
+                            <em>adhi</em> (above, over, concerning) + <em>daivata</em> (the divine, the gods): "with
+                            reference to / concerning the divine level"
+                        </td>
+                        <td>
+                            One of the three standard Vedic hermeneutical levels: adhidaivata (cosmic/divine), adhyātma
+                            (inner/self), adhibhūta (elemental/physical). The Kena's ādeśa section operates explicitly
+                            on two of the three: adhidaivata (lightning as cosmic sign) and adhyātma (mind and saṅkalpa
+                            as inner sign). The compound is an avyayībhāva (indeclinable formation) — it functions as an
+                            adverb: "divinely speaking, from the cosmic perspective."
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="dev">सर्वाङ्गानि</span><br /><em>Sarvāṅgāni</em></td>
+                        <td>Karmadhāraya</td>
+                        <td>
+                            <em>sarva</em> (all) + <em>aṅga</em> (limb, member, part of a body): "all-the-limbs, the
+                            entire body of limbs"
+                        </td>
+                        <td>
+                            The Vedas as <em>sarvāṅgāni</em> of the Brahma-upaniṣad — all its limbs. The body metaphor
+                            is precise: the Upaniṣad is the inner life (prāṇa, consciousness) and the Vedas are the body
+                            that carries and expresses that life. No limb is excluded (sarva-); the entire Vedic corpus
+                            is recruited as the supporting embodiment of the Brahmic teaching. A teaching without this
+                            body would be disembodied — the compound honors the indispensability of tradition.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="dev">तद्वनम्</span><br /><em>Tad-vanam</em></td>
+                        <td>Tatpuruṣa / Bahuvrīhi (dual)</td>
+                        <td>
+                            <em>tad</em> (that — the transcendent) + <em>vana</em> (forest/beloved): "that forest" or
+                            "that which is the beloved"
+                        </td>
+                        <td>
+                            The compound carries a deliberate double-samāsa: read as tatpuruṣa it means "the forest that
+                            is that (Brahman)" — Brahman as the primordial ground-space; read as bahuvrīhi it means "the
+                            one characterized by being-loved-as-that" — Brahman as what all beings ultimately love.
+                            Śaṅkara accepts both readings simultaneously. The compound is the Kena's most beautiful: a
+                            simple four-syllable word holding the spatial and the devotional dimensions of ultimate
+                            reality together.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </article>
+        <hr class="section-break" />
+        <!-- ══════ SECTION XXIII — CHARACTERS ══════ -->
+        <article class="content" id="characters">
+            <span class="section-eyebrow">Section XXIII</span>
+            <h1 class="section-title">
+                <span class="dev">पञ्च देव-पात्राणि — चरित्र-विश्लेषणम्</span> Character Analysis — The Five Divine
+                Figures
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <div class="character-card">
+                <span class="char-name-dev">ब्रह्म / यक्षम्</span>
+                <span class="char-name-roman">Brahman / The Yakṣa — The Unidentifiable Protagonist</span>
+                <p>
+                    Brahman is the narrative's only character who never speaks a word of its own identity. It wins the
+                    gods' victory, recognizes their pride, manifests as a yakṣa, tests Agni and Vāyu with a blade of
+                    grass, disappears before Indra, and then is gone — named only by Umā after it has vanished. This
+                    silence is the characterization: Brahman speaks only through what it causes others to do (win,
+                    become proud, fail, approach, receive). It is the unspeaking cause behind all speech, the unnamed
+                    subject of all the narrative's verbs. In classical narrative terms, Brahman is the
+                    <em>sūtradhāra</em> — the one who holds all the threads — but refuses the role of character.
+                </p>
+            </div>
+            <div class="character-card">
+                <span class="char-name-dev">अग्नि — जातवेदस्</span>
+                <span class="char-name-roman">Agni-Jātaveda — The Knower Who Cannot Know Its Ground</span>
+                <p>
+                    Agni's characterization is built from the tension between his title (Jātaveda — knower of all born
+                    things) and his failure (cannot burn grass before Brahman). He is the most confident and the most
+                    completely humiliated. His opening claim — "I can burn all this on earth" — is stated in the simple
+                    present (future-oriented certainty), and his return is in the perfect-failure form ("I could not
+                    understand"). The arc from certain-knowing to unknowing is Agni's teaching: the instrument of cosmic
+                    knowing discovers its total dependence on the knowing-ground. Agni in the Kena represents the
+                    intellect's sincere but ultimately self-defeating attempt to know its own substrate.
+                </p>
+            </div>
+            <div class="character-card">
+                <span class="char-name-dev">वायु — मातरिश्वन्</span>
+                <span class="char-name-roman">Vāyu-Mātariśvan — The Life-Force Stilled</span>
+                <p>
+                    Vāyu's characterization is subtly more modest than Agni's — his claim uses the optative ("I could
+                    take up") rather than the simple present ("I burn"). He has perhaps observed Agni's failure and is
+                    slightly more careful. Yet this modesty makes no difference: the blade of grass cannot be moved.
+                    Vāyu as Mātariśvan — the one who fills all space with motion — being unable to move a single blade
+                    represents the most complete possible demonstration that motion itself is not self-powered. The
+                    life-force that animates all movement returns to report its own absolute limitation. In
+                    psychological terms: the will, even at full intensity, cannot act when the enabling awareness
+                    withdraws.
+                </p>
+            </div>
+            <div class="character-card">
+                <span class="char-name-dev">इन्द्र — मघवन्</span>
+                <span class="char-name-roman">Indra-Maghavan — The Seeker Who Arrives at Emptiness</span>
+                <p>
+                    Indra is the narrative's human-analog protagonist — the one who undergoes the full arc of
+                    transformation. Unlike Agni and Vāyu, Indra is never tested by Brahman directly. He arrives and
+                    finds absence. This is his unique privilege: standing in the empty space of Brahman's presence,
+                    not-knowing, open, without a test to pass or fail — and in this openness he receives Umā's teaching.
+                    Indra's characterization is defined by his quality of approach: he does not arrive with a claim
+                    about his power. He arrives in the wake of two failures, crosses the threshold of Brahman's
+                    disappearance, and asks his question into empty space. That quality of asking — without agenda,
+                    without instrument, in the presence of emptiness — is what makes him capable of receiving
+                    recognition.
+                </p>
+            </div>
+            <div class="character-card">
+                <span class="char-name-dev">उमा हैमवती</span>
+                <span class="char-name-roman">Umā Haimavatī — Grace as Teacher</span>
+                <p>
+                    Umā is the Kena's most theologically significant character precisely because she appears only once,
+                    speaks only four words ("It is Brahman. In Brahman's victory..."), and yet her appearance
+                    constitutes the pivot of the entire narrative. She is not a character who develops — she arrives
+                    fully formed, luminously present (<em>bahuśobhamānām</em> — shining with great beauty), and delivers
+                    recognition in the space where Brahman was. Her beauty is not incidental:
+                    <em>bahuśobhamānā</em> (shining greatly, radiant with beauty) signals that she is not a
+                    philosophical abstraction but an experienced presence. Recognition of Brahman arrives not as an
+                    argument but as a radiant presence in the space of one's not-knowing. Umā is the form that
+                    recognition takes when the seeker is finally ready to receive rather than conquer.
+                </p>
+            </div>
+        </article>
+        <hr class="section-break" />
+        <!-- ══════ SECTION XXIV — VAK SCIENCE ══════ -->
+        <article class="content" id="vak">
+            <span class="section-eyebrow">Section XXIV</span>
+            <h1 class="section-title">
+                <span class="dev">वाक्-विज्ञानम् — शब्द के चार स्तर</span> Vāk Science — The Four Levels of Sound in the
+                Kena
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <div class="body-text">
+                <p>
+                    The Kena Upaniṣad is not merely a text about Brahman — it is a demonstration of the relationship
+                    between language and the absolute. The classical Vāk theory (elaborated in the Ṛgveda X.71, the
+                    Vākyapadīya of Bhartṛhari, and the Śrīvidyā tradition) distinguishes four levels of
+                    sound-consciousness: Parā (the transcendent, vibration-without-movement), Paśyantī (the
+                    seeing-sound, pre-verbal vision), Madhyamā (the middle voice, cognitive sound before articulation),
+                    and Vaikharī (the spoken word). Each Khaṇḍa of the Kena operates at a distinct level of this
+                    fourfold schema.
+                </p>
+            </div>
+            <table class="analysis-table">
+                <thead>
+                    <tr>
+                        <th>Vāk Level</th>
+                        <th>Sanskrit</th>
+                        <th>Characteristic</th>
+                        <th>Kena Khaṇḍa Correspondence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Parā</strong></td>
+                        <td><span class="dev">परा</span></td>
+                        <td>
+                            Transcendent vibration; undifferentiated sound-consciousness; beyond subject-object; the
+                            silence in which all language is rooted
+                        </td>
+                        <td>
+                            The unnamed Brahman of Khaṇḍas I–II — that which is "the ear of the ear, the speech of
+                            speech." Parā cannot be indicated directly; it can only be pointed at by negation. The
+                            repeated <em>neti</em>-structure of Khaṇḍa I operates at this level: speech pointing beyond
+                            itself to the ground of all speech.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Paśyantī</strong></td>
+                        <td><span class="dev">पश्यन्ती</span></td>
+                        <td>
+                            The "seeing sound" — pre-verbal intuition, the flash before words form; vision without
+                            differentiation; immediate knowing
+                        </td>
+                        <td>
+                            The yakṣa — the unidentified luminous form of Brahman that the gods see but cannot name.
+                            <em>Kim idaṃ yakṣam</em> — "what is this?" — is the question that arises at the paśyantī
+                            level: something is seen, recognized as significant, but not yet translated into definable
+                            speech. The blade of grass episode operates here: Agni and Vāyu encounter the paśyantī level
+                            of Brahman's power and cannot reduce it to vaikharī-level causal explanation.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Madhyamā</strong></td>
+                        <td><span class="dev">मध्यमा</span></td>
+                        <td>
+                            The middle voice; cognitive sound; thought-before-articulation; the internal naming of
+                            experience; saṅkalpa-level
+                        </td>
+                        <td>
+                            Indra's internal movement toward the yakṣa — his saṅkalpa, the recurring remembering
+                            described in Khaṇḍa IV §5. The <em>adhyātma</em> level of the ādeśa (as the mind "seems to
+                            go there") corresponds exactly to madhyamā: the pre-articulatory mental movement toward
+                            Brahman that precedes and enables all spoken seeking. Indra's approach to the yakṣa is a
+                            madhyamā event — an interior movement that has not yet found its vaikharī utterance.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vaikharī</strong></td>
+                        <td><span class="dev">वैखरी</span></td>
+                        <td>
+                            The spoken word; articulated sound; language in the ordinary sense; subject-object dualism
+                            fully manifest in speech
+                        </td>
+                        <td>
+                            Umā's teaching: <em>brahma iti</em> — "It is Brahman." This is a vaikharī-level utterance —
+                            two Sanskrit words, fully articulated, spoken aloud — and yet its effect is to return the
+                            listener from vaikharī back through madhyamā and paśyantī to parā in a single instant. The
+                            teaching is a vaikharī arrow that points straight to parā. The four-level Vāk theory reaches
+                            its summit when a vaikharī utterance successfully points to the parā ground: this is what
+                            Umā's two words accomplish.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="pull-quote">
+                <p>
+                    "The ādeśa of lightning and eye-blink (Khaṇḍa IV §4) corresponds to the transition from paśyantī to
+                    madhyamā: the pre-verbal flash of intuition (lightning) and its immediate cognitive registration
+                    (blink — the eye's response to overwhelming light). What cannot be held at the vaikharī level of
+                    sustained speech can be transmitted at the paśyantī level of instantaneous illumination."
+                </p>
+                <cite>— Bhartṛhari, Vākyapadīya I.1, read through the Kena</cite>
+            </div>
+        </article>
+        <hr class="section-break" />
+        <!-- ══════ SECTION XXV — PANCAKOSA ══════ -->
+        <article class="content" id="koshas">
+            <span class="section-eyebrow">Section XXV</span>
+            <h1 class="section-title">
+                <span class="dev">पञ्चकोश-वास्तुकला — केन में</span> Pañcakośa Architecture in the Kena Upaniṣad
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <div class="body-text">
+                <p>
+                    The Taittirīya Upaniṣad's pañcakośa model — the five sheaths of human being — provides a structural
+                    map for the Kena's two-part architecture. The verse sections (Khaṇḍas I–II) address the subtler
+                    sheaths from vijñānamaya inward; the narrative sections (Khaṇḍas III–IV) engage the grosser sheaths
+                    from annamaya outward. Together, the four Khaṇḍas constitute a complete traversal of all five
+                    levels.
+                </p>
+            </div>
+            <table class="analysis-table">
+                <thead>
+                    <tr>
+                        <th>Kośa</th>
+                        <th>Sanskrit</th>
+                        <th>Level</th>
+                        <th>Kena Correspondence</th>
+                        <th>Divine Character</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Annamaya</strong></td>
+                        <td><span class="dev">अन्नमय</span></td>
+                        <td>Physical body, material form</td>
+                        <td>
+                            The blade of grass (<em>tṛṇa</em>) — the most physical, most material teaching object. The
+                            test at this level: can the physical causal powers (burning, moving) act independently of
+                            their ground? Answer: no.
+                        </td>
+                        <td>The blade of grass itself — inert matter as the supreme teaching instrument</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Prāṇamaya</strong></td>
+                        <td><span class="dev">प्राणमय</span></td>
+                        <td>Vital body, life-force</td>
+                        <td>
+                            Vāyu-Mātariśvan — the cosmic life-force. His test reveals the prāṇamaya level's total
+                            dependence: without the animating consciousness-ground, the life-force cannot sustain even
+                            the most elementary movement.
+                        </td>
+                        <td>Vāyu — the wind-god, the prāṇic carrier</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Manomaya</strong></td>
+                        <td><span class="dev">मनोमय</span></td>
+                        <td>Mental body, thought-and-feeling</td>
+                        <td>
+                            Agni-Jātaveda — the discriminative-analytical mind, the fire of mental processing. His test:
+                            the analyzing intellect cannot turn its light on its own ground. The manomaya kośa cannot
+                            self-illuminate.
+                        </td>
+                        <td>Agni — the transformative fire of mental discrimination</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vijñānamaya</strong></td>
+                        <td><span class="dev">विज्ञानमय</span></td>
+                        <td>Wisdom body, higher intelligence</td>
+                        <td>
+                            Indra-Maghavan — the royal intelligence, the executive divine mind. His encounter: Brahman
+                            disappears before he can deploy his vijñāna. The wisdom-body too cannot capture the
+                            knowing-ground. But Indra's approach is different: he arrives at the vijñāna level and
+                            receives recognition as a grace, not as an achievement.
+                        </td>
+                        <td>Indra — the sovereign intelligence of the gods</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ānandamaya</strong></td>
+                        <td><span class="dev">आनन्दमय</span></td>
+                        <td>Bliss body, causal body</td>
+                        <td>
+                            Umā Haimavatī — shining with great beauty (<em>bahuśobhamānā</em>), present in the space of
+                            Brahman's absence, delivering recognition as a direct gift. The ānandamaya level is not
+                            achieved by any effort but encountered in the space cleared by all effort's failure. Umā's
+                            radiance is the ānanda-quality of the recognition itself.
+                        </td>
+                        <td>Umā — the radiant bliss-nature of the recognizing awareness</td>
+                    </tr>
+                </tbody>
+            </table>
+        </article>
+        <hr class="section-break" />
+        <!-- ══════ SECTION XXVI — CHANDAS ══════ -->
+        <article class="content" id="chandas2">
+            <span class="section-eyebrow">Section XXVI</span>
+            <h1 class="section-title">
+                <span class="dev">छन्दस् — गद्य-लय प्राणायाम के रूप में</span> Chandas — Prose Rhythm as Prāṇāyāma
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <div class="body-text">
+                <p>
+                    Khaṇḍas III–IV are prose (<em>gadya</em>) — not metrically structured verse like the Anuṣṭubh or
+                    Triṣṭubh of other Upaniṣads. Yet Vedic prose is not metrically free in the modern sense: it is
+                    governed by a rhythmic pattern of phrases (<em>pāda-s</em>) whose length, syllabic weight, and
+                    cadence create a sonic architecture as precise as formal chandas. The prose of the Kena's narrative
+                    sections follows the ancient <em>anuṣṭubh-gadya</em> pattern — phrases of approximately eight
+                    syllables, with a characteristic cadential fall at phrase-end.
+                </p>
+                <h3 class="sub-head">The Recurring Cadential Formula</h3>
+                <p>
+                    The most rhythmically significant pattern in Khaṇḍas III–IV is the repeated failure-formula:
+                    <em>tata eva nivivṛte / naitad aśakaṃ vijñātuṃ yad etad yakṣam iti</em> — "from that very place he
+                    returned: I could not understand what this yakṣa is." This formula appears twice (after Agni's
+                    failure and Vāyu's failure) with only minor variation, creating a rhythmic refrain that functions
+                    like the anudhṛti (repeated burden) of Sāmaveda chant. The listener's nervous system, having
+                    absorbed the pattern once, anticipates its recurrence and experiences the second instance as
+                    confirmation rather than new information — the repetition builds a somatic certainty about the
+                    universality of the failure that no single statement could achieve.
+                </p>
+                <h3 class="sub-head">Prose Rhythm as Prāṇāyāma</h3>
+                <p>
+                    The phrase-lengths of Khaṇḍa III prose correspond closely to natural breath-lengths: each narrative
+                    phrase can be spoken in a single controlled exhalation. The sentence
+                    <em>tad abhyadravat tam abhyavadat ko'sīti</em> — "he rushed at it; it said to him: who are you?" —
+                    is exactly one breath-unit at measured recitation speed. This is not accidental: Vedic prose was
+                    composed for oral recitation by trained chanters, and phrase-length was calibrated to respiratory
+                    physiology. Reciting the Kena narrative at measured pace is a prāṇāyāma practice — the breath moves
+                    in the cadence of the teaching, the teaching is internalized through the breath, the understanding
+                    comes not only through the intellect but through the body's rhythmic absorption of the text's sonic
+                    patterns.
+                </p>
+            </div>
+            <div class="pull-quote">
+                <p>
+                    "The repeated failure-formula — naitad aśakaṃ vijñātum — is the Kena's most powerful prāṇāyāmic
+                    device. Each recitation of the phrase in the mouth of a new god deepens its somatic impression: the
+                    impossibility of knowing Brahman by faculty-power is absorbed not as a philosophical proposition but
+                    as a rhythmically embodied certainty. By the time Indra arrives, the reciter's body already knows
+                    what Indra is about to discover."
+                </p>
+                <cite>— Synthesized from Sureśvarācārya, Kena-vārttika</cite>
+            </div>
+        </article>
+        <hr class="section-break" />
+        <!-- ══════ SECTION XXVII — NEUROLOGY ══════ -->
+        <article class="content" id="neurology2">
+            <span class="section-eyebrow">Section XXVII</span>
+            <h1 class="section-title">
+                <span class="dev">तन्त्रिका-वास्तुकला — पहचान का परिपथ</span> Neurological Architecture — The
+                Recognition Circuit
+            </h1>
+            <div class="section-rule"><span></span></div>
+            <div class="body-text">
+                <p>
+                    The narrative of Khaṇḍas III–IV maps with striking precision onto current understanding of the
+                    neural architecture of self-recognition and default-mode network (DMN) function. The three divine
+                    approaches — Agni (analytical discrimination), Vāyu (motivational drive), Indra (executive
+                    intelligence) — correspond to three distinct neural systems whose attempts to "find" the
+                    knowing-ground constitute the central problem of neuroscientific consciousness research.
+                </p>
+            </div>
+            <div class="neuro-callout">
+                <p>
+                    <strong>The Blade of Grass Problem in Neuroscience:</strong> The blade-of-grass test — placing the
+                    simplest possible object before the most powerful processing system and watching the system fail —
+                    has a precise neurological analog in what researchers call the "binding problem": the question of
+                    how distributed neural activity is unified into a single coherent experience. The visual cortex, the
+                    auditory cortex, the somatosensory cortex, and the limbic system can each process their respective
+                    domains (Agni burning, Vāyu carrying) without difficulty. But none of these systems — individually
+                    or together — can explain what unifies them into a single moment of experience. The binding agent is
+                    precisely what Brahman is in the Kena: not a faculty itself, but the enabling ground of all
+                    faculties, invisible to them because it is their substrate.
+                </p>
+            </div>
+            <div class="neuro-callout">
+                <p>
+                    <strong>The Default Mode Network as the Yakṣa:</strong> The DMN — the brain's resting-state network,
+                    active during self-referential thought, autobiographical memory, and the "background hum" of
+                    self-awareness — is the closest neurological analog to the Kena's yakṣa. Like the yakṣa, the DMN is
+                    not visible during active task performance (it suppresses during goal-directed activity — it
+                    "disappears" when Agni or Vāyu are actively working). It becomes most prominent in the state between
+                    tasks — in precisely the "space" that Indra encounters when the yakṣa vanishes. The recognition that
+                    arises in that DMN-dominant resting state — the sudden awareness of awareness itself — has the
+                    quality that the Kena ascribes to Indra's encounter with Umā: not a deliberate cognitive act but a
+                    spontaneous recognition arriving in the absence of effortful processing.
+                </p>
+            </div>
+            <div class="neuro-callout">
+                <p>
+                    <strong>The Lightning of Recognition — Gamma Synchrony:</strong> The ādeśa of lightning (Khaṇḍa IV
+                    §4) corresponds neurologically to the high-frequency gamma-wave synchronization (30–100 Hz) observed
+                    during sudden insight and recognition. Gamma synchrony is characterized by: instantaneous onset (not
+                    gradual), whole-brain scope (not localized), extremely brief duration (50–200 milliseconds), and a
+                    lasting reorganization of neural connectivity following the event. The Kena's lightning-analogy
+                    captures all four characteristics: instantaneous, total, brief, and permanently transformative. The
+                    recognition of Brahman is — in neurological terms — a whole-brain gamma-synchronization event in
+                    which the background awareness (normally suppressed by task-specific processing) becomes suddenly
+                    and globally manifest.
+                </p>
+                <p>
+                    <strong>The doubled pratitisṭhati</strong> at the Upaniṣad's close corresponds to the post-gamma
+                    consolidation phase: the permanent restructuring of neural connectivity that follows a recognition
+                    event, encoding the recognition into the brain's baseline state so that it does not dissolve back
+                    into prior patterns. The establishment is stated twice because it occurs in two phases: the flash of
+                    recognition (first pratitisṭhati) and its consolidation into permanent knowing (second
+                    pratitisṭhati).
+                </p>
+            </div>
+            <div class="tag-strip">
+                <span class="tag">binding problem — the blade of grass in neuroscience</span>
+                <span class="tag">default mode network as yakṣa</span>
+                <span class="tag">gamma synchrony — lightning of recognition</span>
+                <span class="tag">DMN suppression during task = brahman's disappearance</span>
+                <span class="tag">post-gamma consolidation = pratitisṭhati doubled</span>
+                <span class="tag">whole-brain recognition vs localized processing</span>
+            </div>
+            <span class="ornament">॰ ॰ ॰</span>
+            <div class="body-text" style="text-align: center; margin-top: 2rem">
+                <p
+                    style="
+                        font-family: &quot;Cormorant Garamond&quot;, serif;
+                        font-size: 1.1rem;
+                        font-style: italic;
+                        color: var(--ink-muted);
+                    "
+                >
+                    तद्ध तद्वनं नाम — तद्वनमित्युपासितव्यम्<br />
+                    <span style="font-size: 0.9rem; letter-spacing: 0.05em"
+                        >That, known as tad-vana — it is to be meditated upon as the most beloved.</span
+                    >
+                </p>
+                <p
+                    style="
+                        font-family: &quot;Source Sans 3&quot;, sans-serif;
+                        font-size: 0.65rem;
+                        letter-spacing: 0.25em;
+                        text-transform: uppercase;
+                        color: var(--gold);
+                        margin-top: 1.5rem;
+                    "
+                >
+                    Part Two Complete · Khaṇḍas III–IV · Sections XIII–XXVII<br />
+                    केनोपनिषद् — Cultural Musings · culturalmusings.com
+                </p>
+            </div>
+        </article>
+    </body>
+</html>
